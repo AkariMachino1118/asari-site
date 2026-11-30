@@ -306,3 +306,52 @@ blockquote.twitter-tweet {
 }
 blockquote.twitter-tweet p { margin: 0 0 6px; }
 .x-posts-more { margin-top: 12px; font-size: .85rem; font-weight: 700; }
+
+/* ===== ゲーム紹介ページ（r18/game/<id>/） ===== */
+.game-langs { display: flex; flex-wrap: wrap; gap: 4px; }
+.game-langs button {
+  padding: 4px 9px; border: 1px solid var(--rule); background: transparent; color: var(--sub);
+  font-family: inherit; font-size: .74rem; cursor: pointer;
+}
+.game-langs button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+.game-page section { padding-top: 48px; }
+.game-hero { padding-top: 24px !important; }
+.game-key, .game-pv, .game-langimg { display: block; width: 100%; height: auto; background: #000; }
+.game-pv { aspect-ratio: 16 / 9; }
+.game-title {
+  font-family: var(--display); font-weight: 400; font-feature-settings: "palt";
+  font-size: clamp(1.8rem, 8vw, 2.8rem); line-height: 1.25; letter-spacing: .04em; margin-top: 20px;
+}
+.game-catch { color: var(--magenta); font-weight: 700; margin-top: 8px; }
+.game-lead, .game-text { margin-top: 10px; max-width: 40em; }
+.game-lead p + p, .game-text p + p { margin-top: .6em; }
+.game-buy { margin-top: 22px; padding: 18px 16px; border: 1.5px solid var(--ink); max-width: 30em; }
+.game-status { font-weight: 700; }
+.game-price { margin-left: 8px; }
+.game-sale { color: var(--magenta); font-weight: 700; font-size: .9rem; margin-top: 2px; }
+.game-buy-button {
+  display: block; margin-top: 12px; padding: 14px; text-align: center;
+  background: var(--magenta); color: #fff; font-weight: 700; text-decoration: none; font-size: 1.05rem;
+}
+.game-buy-button:hover { background: var(--ink); color: var(--paper); }
+.game-trial { margin-top: 8px; font-size: .8rem; color: var(--sub); }
+.game-heroines { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+@media (min-width: 760px) { .game-heroines { grid-template-columns: 1fr 1fr; } }
+.game-heroine img { width: 100%; height: auto; display: block; }
+.gh-name { font-family: var(--display); font-feature-settings: "palt"; font-size: 1.25rem; margin-top: 8px; }
+.gh-name span { font-family: var(--font); font-size: .78rem; color: var(--sub); margin-left: 6px; }
+.gh-line { font-size: .88rem; }
+.game-features { padding-left: 1.2em; margin: 0; max-width: 40em; }
+.game-features li + li { margin-top: 4px; }
+.game-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 760px) { .game-shots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.game-shot img { aspect-ratio: 16 / 9; }
+.game-langimg { margin-top: 14px; }
+.game-notes { padding-left: 1.2em; margin: 16px 0 0; font-size: .8rem; color: var(--sub); max-width: 40em; }
+.gate-multi { margin-top: 4px; }
+
+/* ===== トップの「発売中のゲーム」（文字だけ） ===== */
+.game-entry { margin-top: 18px; padding: 18px 16px; border: 1.5px solid var(--ink); max-width: 40em; }
+.game-entry .ge-title { font-family: var(--display); font-feature-settings: "palt"; font-size: 1.4rem; line-height: 1.3; }
+.game-entry .ge-meta { color: var(--sub); font-size: .8rem; margin-top: 2px; }
+.game-entry .ge-desc { font-size: .88rem; margin-top: 8px; }

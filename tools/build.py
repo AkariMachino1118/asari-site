@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "characters.json"
-CSS_VERSION = "13"  # style.css を変えたら上げる
+CSS_VERSION = "14"  # style.css を変えたら上げる
 # pixiv の「タイトル・キャプション」検索。作品タイトルにキャラ名（スペースなし）が入っている前提
 PIXIV_SEARCH = "https://www.pixiv.net/tags/{q}/artworks?s_mode=s_tc"
 IMG_EXT = {".webp", ".jpg", ".jpeg", ".png"}
@@ -593,6 +593,167 @@ def inject_top_x_posts():
         idx.write_text(new, encoding="utf-8")
 
 
+# ======================================================================
+# ゲーム紹介ページ（成人向け側：r18/game/<id>/index.html）
+#   中身は data/game_<id>.json（5言語）。DLsite の作品ページから「公式サイト」としてリンクする先。
+#   画像・PV はサーバーの r18/img/game-<id>/ に tools/upload_r18.py で直接送る
+#   （例: upload_r18.ps1 E:\r18_gallery game-machikado。mp4 はそのまま送られる）
+# ======================================================================
+
+GAME_GATE_EXTRA = """    <p class="note gate-multi">Adults only (18+) / 仅限18岁以上 / 僅限18歲以上 / 18세 이상만</p>
+"""
+
+
+def game_lang_block(code: str, L: dict, g: dict) -> str:
+    img = g["img_dir"]
+    url = g["dlsite"] + (f"/?locale={L['locale']}" if L["locale"] else "")
+    lead = "".join(f"<p>{e(x)}</p>" for x in L["lead"])
+    story = "".join(f"<p>{e(x)}</p>" for x in L["story"])
+    heroines = "\n".join(f"""        <li class="game-heroine">
+          <img src="{img}{h['img']}.webp" alt="{e(h['name'])}" loading="lazy">
+          <p class="gh-name">{e(h['name'])} <span>{e(h['meta'])}</span></p>
+          <p class="gh-line">{e(h['line'])}</p>
+        </li>""" for h in L["heroines"])
+    feats = "".join(f"<li>{e(x)}</li>" for x in L["features"])
+    shots = "".join(
+        f'<button class="g-item game-shot" type="button" data-full="{img}s{i:02d}.webp">'
+        f'<img src="{img}s{i:02d}.webp" alt="" loading="lazy"></button>' for i in range(1, 11))
+    spec = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in L["spec"])
+    notes = "".join(f"<li>{e(x)}</li>" for x in L["notes"])
+    buy = f"""<div class="game-buy">
+        <p class="game-status">{e(L['status'])} <span class="game-price">{e(L['price'])}</span></p>
+        <p class="game-sale" data-until="{g['sale_until']}" hidden>{e(L['sale'])}</p>
+        <a class="game-buy-button" href="{e(url)}" target="_blank" rel="noopener">{e(L['buy'])}</a>
+        <p class="game-trial">{e(L['trial'])}</p>
+      </div>"""
+    return f"""    <div class="game-lang" lang="{code}" data-lang="{code}" hidden>
+      <section class="game-hero">
+        <img class="game-key" src="{img}key.webp" alt="{e(L['title'])}">
+        <h1 class="game-title">{e(L['title'])}</h1>
+        <p class="game-catch">{e(L['catch'])}</p>
+        <div class="game-lead">{lead}</div>
+        {buy}
+      </section>
+      <section>
+        <h2>{e(L['h_pv'])}</h2>
+        <video class="game-pv" src="{img}pv.mp4" poster="{img}pv_poster.webp" controls playsinline preload="none"></video>
+      </section>
+      <section>
+        <h2>{e(L['h_story'])}</h2>
+        <div class="game-text">{story}</div>
+      </section>
+      <section>
+        <h2>{e(L['h_heroines'])}</h2>
+        <ul class="game-heroines">
+{heroines}
+        </ul>
+      </section>
+      <section>
+        <h2>{e(L['h_features'])}</h2>
+        <ul class="game-features">{feats}</ul>
+      </section>
+      <section>
+        <h2>{e(L['h_shots'])}</h2>
+        <div class="game-shots">{shots}</div>
+      </section>
+      <section>
+        <h2>{e(L['h_lang'])}</h2>
+        <p class="game-text">{e(L['lang_text'])}</p>
+        <img class="game-langimg" src="{img}lang.webp" alt="" loading="lazy">
+      </section>
+      <section>
+        <h2>{e(L['h_spec'])}</h2>
+        <dl class="profile-list">{spec}</dl>
+        <ul class="game-notes">{notes}</ul>
+        {buy}
+      </section>
+    </div>
+"""
+
+
+def r18_game_page(g: dict) -> str:
+    langs = g["langs"]
+    switch = "".join(f'<button type="button" data-set-lang="{c}">{e(L["label"])}</button>' for c, L in langs.items())
+    blocks = "".join(game_lang_block(c, L, g) for c, L in langs.items())
+    ja = langs["ja"]
+    gate = GATE_BODY.format(top="../../../").replace(
+        '    <p class="note">登場人物はすべて18歳以上です。</p>\n',
+        '    <p class="note">登場人物はすべて18歳以上です。</p>\n' + GAME_GATE_EXTRA)
+    return r18_head(f"{ja['title']} | あさりちゃんの部屋", "../../../") + gate + f"""
+
+<div id="site">
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-title"><a href="../../">あさりちゃんの部屋 <span class="r18-mark">R-18</span></a></p>
+      <nav class="game-langs" aria-label="Language">{switch}</nav>
+    </div>
+  </header>
+
+  <main class="wrap game-page">
+{blocks}  </main>
+
+  <dialog class="viewer" id="viewer"><img id="viewer-img" alt=""><button class="viewer-close" type="button" id="viewer-close">×</button></dialog>
+
+  <footer class="site-footer">
+    <div class="wrap"><p><a class="adult-link" href="../../">あさりちゃんの部屋 R-18</a> ／ <a class="adult-link" href="../../../">全年齢のトップ</a></p><p>&copy; あさりちゃんの部屋</p></div>
+  </footer>
+</div>
+
+{GATE_SCRIPT}
+<script>
+  // 言語の切り替え：?lang= → 前回の選択 → ブラウザの言語 → 日本語
+  (function () {{
+    var blocks = document.querySelectorAll(".game-lang");
+    var btns = document.querySelectorAll("[data-set-lang]");
+    function pick(code) {{
+      var found = false;
+      blocks.forEach(function (b) {{ var on = b.dataset.lang === code; b.hidden = !on; if (on) found = true; }});
+      if (!found) return pick("ja");
+      btns.forEach(function (b) {{ b.setAttribute("aria-pressed", b.dataset.setLang === code ? "true" : "false"); }});
+      document.documentElement.lang = code;
+      try {{ localStorage.setItem("gameLang", code); }} catch (e) {{}}
+    }}
+    function guess() {{
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q) return q;
+      try {{ var s = localStorage.getItem("gameLang"); if (s) return s; }} catch (e) {{}}
+      var n = (navigator.language || "ja").toLowerCase();
+      if (n.indexOf("ja") === 0) return "ja";
+      if (n.indexOf("ko") === 0) return "ko";
+      if (n.indexOf("zh") === 0) return /tw|hk|mo|hant/.test(n) ? "zh-Hant" : "zh-Hans";
+      return "en";
+    }}
+    btns.forEach(function (b) {{ b.addEventListener("click", function () {{ pick(b.dataset.setLang); }}); }});
+    pick(guess());
+
+    // セール表示は期限まで
+    document.querySelectorAll(".game-sale").forEach(function (el) {{
+      if (Date.now() < Date.parse(el.dataset.until)) el.hidden = false;
+    }});
+
+    // スクリーンショットの拡大
+    var v = document.getElementById("viewer"), vi = document.getElementById("viewer-img");
+    document.querySelectorAll(".game-shot").forEach(function (b) {{
+      b.addEventListener("click", function () {{ vi.src = b.dataset.full; v.showModal(); }});
+    }});
+    document.getElementById("viewer-close").addEventListener("click", function () {{ v.close(); }});
+    v.addEventListener("click", function (ev) {{ if (ev.target === v) v.close(); }});
+  }})();
+</script>
+</body>
+</html>
+"""
+
+
+def build_games():
+    for f in sorted((ROOT / "data").glob("game_*.json")):
+        g = json.loads(f.read_text(encoding="utf-8"))
+        out = ROOT / "r18" / "game" / g["id"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(r18_game_page(g), encoding="utf-8")
+        print(f"built {out.relative_to(ROOT)}")
+
+
 def main():
     chars = json.loads(DATA.read_text(encoding="utf-8"))["characters"]
     for i, c in enumerate(chars):
@@ -617,6 +778,8 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(r18_pickup_page(), encoding="utf-8")
     print("built r18/pickup/index.html")
+
+    build_games()
 
 
 if __name__ == "__main__":

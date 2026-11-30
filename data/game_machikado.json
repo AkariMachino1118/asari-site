@@ -1,0 +1,295 @@
+{
+  "_note": "ゲーム紹介ページ r18/game/machikado/ の中身。tools/build.py がここから HTML を作る。画像・動画はサーバーの r18/img/game-machikado/ に tools/upload_r18.py で直接送る（E:\\r18_gallery\\game-machikado）",
+  "id": "machikado",
+  "img_dir": "../../img/game-machikado/",
+  "dlsite": "https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html",
+  "release": "2026-11-29",
+  "sale_until": "2026-12-26T23:59:00+09:00",
+  "langs": {
+    "ja": {
+      "label": "日本語",
+      "locale": "",
+      "title": "街角の彼女たちと。",
+      "catch": "お姉さんたち、ちょっと無防備すぎませんか。",
+      "lead": [
+        "冴えない大学生の僕は、どうやら「無害な年下」に見えるらしい。",
+        "街で出会う4人のお姉さんと、少しずつ距離が縮まっていく覗き見探索アダルトADV。"
+      ],
+      "status": "DLsiteにて発売中",
+      "price": "990円",
+      "sale": "発売記念 30%OFF：693円（12月26日 23:59まで）",
+      "buy": "DLsiteで購入する",
+      "trial": "体験版あり（PCのみ）",
+      "h_pv": "紹介動画",
+      "h_story": "あらすじ",
+      "story": [
+        "戦闘なし。朝・昼・夕方・夜と時間を進めながら街を回り、好感度と時間帯の組み合わせで新しいシーンを解放。",
+        "ゴミ出しで鉢合わせたり、雨宿りで相席になったり。顔見知りから、部屋に上がる仲へ。",
+        "そして、その人の素顔をひと通り見届けたころ。ただの「無害な年下」だったはずの僕が、ちゃんと一人の男だと気づかれて——そこから先は、お姉さんたちにリードされっぱなしの本編へ。"
+      ],
+      "h_heroines": "4人のヒロイン",
+      "heroines": [
+        {"img": "chara_shinobu", "name": "相沢志乃", "meta": "24歳 ／ 自宅・図書館・カフェ", "line": "本人はたぶん、何も気づいていない。天然でマイペース。無防備な部屋着姿が多いのに、本人にその自覚はゼロ。"},
+        {"img": "chara_natsu", "name": "綾瀬奈津", "meta": "38歳 ／ マンション・市民プール・公園", "line": "ランニング帰りのご近所さん、今日も汗だく。面倒見が良くて話しやすいけど、旦那さんとはちょっと会話が少なめらしい。"},
+        {"img": "chara_miwa", "name": "真城美羽", "meta": "26歳 ／ ショッピングモール・ジム・カフェ", "line": "距離が近い。とにかく近い。誰とでもすぐ仲良くなる小麦肌ギャル。実は、一人の夜が苦手な寂しがり屋。"},
+        {"img": "chara_kei", "name": "水嶋ケイ", "meta": "34歳 ／ 撮影スタジオ・ジム・ホテルラウンジ", "line": "からかわれているのは、たぶん僕のほう。余裕たっぷりのグラビアアイドル。"}
+      ],
+      "h_features": "ゲームの特徴",
+      "features": [
+        "探索×覗き見の街マップ：4つの時間帯×好感度で、同じ場所でも見えるものが変わる",
+        "選べる反応、59か所：見えてしまった瞬間の反応を3択で選び、その後のモノローグやひと言が変わる",
+        "4人同時並行攻略：全員に本編（Hシーン）とエンディングを収録",
+        "ヒロインフルボイス（主人公はボイスなし）",
+        "動くシーンCG：ギャラリー収録232枚。多くはループアニメーション",
+        "ギャラリー＆シーン回想：全71シーン（Hシーン12本を含む）",
+        "Windows / Mac / Android（APK）対応"
+      ],
+      "h_shots": "ゲーム画面とCG",
+      "h_lang": "5言語対応・多言語ボイス",
+      "lang_text": "テキスト・UIは 日本語／English／简体中文／繁體中文／한국어。ボイスは 日本語／English／中文／한국어 を収録。ゲーム内の設定からいつでも切り替えられます。",
+      "h_spec": "作品情報",
+      "spec": [
+        ["発売日", "2026年11月29日"],
+        ["価格", "990円（税込）"],
+        ["ジャンル", "覗き見探索アダルトADV"],
+        ["対応OS", "Windows 10 / 11（64bit）、macOS 11以降、Android 7.0以降推奨"],
+        ["容量", "約1.64GB"],
+        ["販売", "DLsite（専売）"]
+      ],
+      "notes": [
+        "成人向け作品です。登場人物は全員18歳以上（20〜38歳）の成人です。",
+        "強制・非合意の描写はありません。性器・結合部にはモザイク処理を施しています。",
+        "CG・アニメーション・ボイス・BGMの制作に生成AIを使用しています（一部の効果音・ボイスは市販素材）。"
+      ],
+      "zoom_close": "閉じる"
+    },
+    "en": {
+      "label": "English",
+      "locale": "en_US",
+      "title": "The Girls Around the Corner",
+      "catch": "Aren't these older women a little too unguarded?",
+      "lead": [
+        "I'm a plain, unremarkable college student, and apparently I look like \"a harmless younger guy.\"",
+        "A peeping-and-exploration adult adventure about getting closer to four older women around town."
+      ],
+      "status": "Now on sale at DLsite",
+      "price": "JPY 990",
+      "sale": "Launch sale 30% OFF until Dec 26, 23:59 (JST)",
+      "buy": "Buy on DLsite",
+      "trial": "Free trial available (PC only)",
+      "h_pv": "Trailer",
+      "h_story": "Story",
+      "story": [
+        "No combat. Wander the town from morning to night, and unlock new scenes depending on the time of day and each heroine's affection.",
+        "Bumping into her at the garbage spot, sharing a table while waiting out the rain — from familiar faces to being invited into their rooms.",
+        "And once you've seen who they really are, the \"harmless younger guy\" gets noticed as a man — and from there, the older women take the lead."
+      ],
+      "h_heroines": "Four Heroines",
+      "heroines": [
+        {"img": "chara_shinobu", "name": "Shino Aizawa", "meta": "24", "line": "Laid-back and oblivious. She has no idea how she looks in her loungewear."},
+        {"img": "chara_natsu", "name": "Natsu Ayase", "meta": "38", "line": "The friendly neighbor back from her morning run, drenched in sweat again."},
+        {"img": "chara_miwa", "name": "Miu Mashiro", "meta": "26", "line": "A sunny, tanned gal with zero sense of personal space."},
+        {"img": "chara_kei", "name": "Kei Mizushima", "meta": "34", "line": "A gravure idol who teases you with total composure."}
+      ],
+      "h_features": "Features",
+      "features": [
+        "Explore the town map: 4 times of day × affection change what you can see",
+        "59 reaction choices that change what happens next",
+        "Pursue all four at once — each has her own H-scenes and ending",
+        "Fully voiced heroines (English, Chinese, Korean and Japanese voices)",
+        "Animated scene CGs — 232 images in the gallery",
+        "Gallery & scene replay: 71 scenes including 12 H-scenes",
+        "Windows / Mac / Android (APK)"
+      ],
+      "h_shots": "Screenshots",
+      "h_lang": "5 languages & multilingual voices",
+      "lang_text": "Text & UI: Japanese / English / Simplified Chinese / Traditional Chinese / Korean. Voices: Japanese / English / Chinese / Korean. Switch any time in the settings.",
+      "h_spec": "Info",
+      "spec": [
+        ["Release", "Nov 29, 2026"],
+        ["Price", "JPY 990"],
+        ["Genre", "Adult adventure (exploration / peeping)"],
+        ["OS", "Windows 10/11 (64-bit), macOS 11+, Android 7.0+"],
+        ["Size", "approx. 1.64 GB"],
+        ["Store", "DLsite (exclusive)"]
+      ],
+      "notes": [
+        "Adult content. All characters are adults (20–38).",
+        "No non-consensual content. Mosaic censorship applied.",
+        "Generative AI was used to create the CGs, animations, voices and music."
+      ],
+      "zoom_close": "Close"
+    },
+    "zh-Hans": {
+      "label": "简体中文",
+      "locale": "zh_CN",
+      "title": "街角的她们",
+      "catch": "姐姐们，是不是有点太不设防了？",
+      "lead": [
+        "平凡又不起眼的大学生“我”，好像被大家当成了“人畜无害、比她们小的男人”。",
+        "和街上遇到的四位年长女性慢慢拉近距离的偷看探索成人ADV。"
+      ],
+      "status": "DLsite 好评发售中",
+      "price": "990日元",
+      "sale": "发售纪念 30%OFF（至 12月26日 23:59 日本时间）",
+      "buy": "前往 DLsite 购买",
+      "trial": "提供体验版（仅限PC）",
+      "h_pv": "宣传视频",
+      "h_story": "故事",
+      "story": [
+        "没有战斗。从早到晚在街上闲逛，根据时间段和好感度解锁新的场景。",
+        "倒垃圾时撞个正着，躲雨时拼桌而坐——从点头之交，到被邀请进她的房间。",
+        "当你看遍了她们不设防的真实一面，那个“人畜无害的弟弟”终于被当成了一个男人——接下来，就交给姐姐们来主导吧。"
+      ],
+      "h_heroines": "四位女主角",
+      "heroines": [
+        {"img": "chara_shinobu", "name": "相泽志乃", "meta": "24岁", "line": "慢条斯理又迟钝，完全没意识到自己穿家居服时的样子。"},
+        {"img": "chara_natsu", "name": "绫濑奈津", "meta": "38岁", "line": "晨跑归来的邻居太太，今天也是一身汗。"},
+        {"img": "chara_miwa", "name": "真城美羽", "meta": "26岁", "line": "开朗的小麦肤色辣妹，距离感为零。"},
+        {"img": "chara_kei", "name": "水岛庆", "meta": "34岁", "line": "从容不迫、以逗弄你为乐的写真偶像。"}
+      ],
+      "h_features": "特色",
+      "features": [
+        "探索×偷看的城市地图：4个时间段×好感度，同一地点能看到的内容也不同",
+        "59处会改变后续发展的反应选项",
+        "四人同时攻略：每人都有H场景与结局",
+        "女主角全程语音（中文／日语／英语／韩语配音）",
+        "动态场景CG：图鉴收录232张",
+        "图鉴与场景回想：共71个场景（含12个H场景）",
+        "支持 Windows / Mac / Android（APK）"
+      ],
+      "h_shots": "游戏画面与CG",
+      "h_lang": "支持5种语言・多语言配音",
+      "lang_text": "文本・界面：日语／英语／简体中文／繁体中文／韩语。语音：日语／英语／中文／韩语。可随时在设置中切换。",
+      "h_spec": "作品信息",
+      "spec": [
+        ["发售日", "2026年11月29日"],
+        ["价格", "990日元"],
+        ["类型", "偷看探索成人ADV"],
+        ["系统", "Windows 10/11（64位）、macOS 11以上、Android 7.0以上"],
+        ["容量", "约1.64GB"],
+        ["销售", "DLsite（独占）"]
+      ],
+      "notes": [
+        "本作为成人向作品。登场人物均为成年人（20～38岁）。",
+        "无强迫・非自愿内容。已施加马赛克处理。",
+        "本作的CG、动画、语音与音乐制作使用了生成式AI。"
+      ],
+      "zoom_close": "关闭"
+    },
+    "zh-Hant": {
+      "label": "繁體中文",
+      "locale": "zh_TW",
+      "title": "街角的她們",
+      "catch": "姊姊們，是不是有點太不設防了？",
+      "lead": [
+        "平凡又不起眼的大學生「我」，好像被大家當成了「人畜無害、比她們小的男人」。",
+        "和街上遇到的四位年長女性慢慢拉近距離的偷看探索成人ADV。"
+      ],
+      "status": "DLsite 好評發售中",
+      "price": "990日圓",
+      "sale": "發售紀念 30%OFF（至 12月26日 23:59 日本時間）",
+      "buy": "前往 DLsite 購買",
+      "trial": "提供體驗版（僅限PC）",
+      "h_pv": "宣傳影片",
+      "h_story": "故事",
+      "story": [
+        "沒有戰鬥。從早到晚在街上閒逛，依照時段和好感度解鎖新的場景。",
+        "倒垃圾時撞個正著，躲雨時併桌而坐——從點頭之交，到被邀請進她的房間。",
+        "當你看遍了她們不設防的真實一面，那個「人畜無害的弟弟」終於被當成了一個男人——接下來，就交給姊姊們來主導吧。"
+      ],
+      "h_heroines": "四位女主角",
+      "heroines": [
+        {"img": "chara_shinobu", "name": "相澤志乃", "meta": "24歲", "line": "慢條斯理又遲鈍，完全沒意識到自己穿居家服時的樣子。"},
+        {"img": "chara_natsu", "name": "綾瀨奈津", "meta": "38歲", "line": "晨跑歸來的鄰居太太，今天也是一身汗。"},
+        {"img": "chara_miwa", "name": "真城美羽", "meta": "26歲", "line": "開朗的小麥膚色辣妹，距離感為零。"},
+        {"img": "chara_kei", "name": "水嶋慶", "meta": "34歲", "line": "從容不迫、以捉弄你為樂的寫真偶像。"}
+      ],
+      "h_features": "特色",
+      "features": [
+        "探索×偷看的城市地圖：4個時段×好感度，同一地點能看到的內容也不同",
+        "59處會改變後續發展的反應選項",
+        "四人同時攻略：每人都有H場景與結局",
+        "女主角全程語音（中文／日語／英語／韓語配音）",
+        "動態場景CG：圖鑑收錄232張",
+        "圖鑑與場景回想：共71個場景（含12個H場景）",
+        "支援 Windows / Mac / Android（APK）"
+      ],
+      "h_shots": "遊戲畫面與CG",
+      "h_lang": "支援5種語言・多語言配音",
+      "lang_text": "文字・介面：日語／英語／簡體中文／繁體中文／韓語。語音：日語／英語／中文／韓語。可隨時在設定中切換。",
+      "h_spec": "作品資訊",
+      "spec": [
+        ["發售日", "2026年11月29日"],
+        ["價格", "990日圓"],
+        ["類型", "偷看探索成人ADV"],
+        ["系統", "Windows 10/11（64位元）、macOS 11以上、Android 7.0以上"],
+        ["容量", "約1.64GB"],
+        ["販售", "DLsite（獨佔）"]
+      ],
+      "notes": [
+        "本作為成人向作品。登場人物皆為成年人（20～38歲）。",
+        "無強迫・非自願內容。已施加馬賽克處理。",
+        "本作的CG、動畫、語音與音樂製作使用了生成式AI。"
+      ],
+      "zoom_close": "關閉"
+    },
+    "ko": {
+      "label": "한국어",
+      "locale": "ko_KR",
+      "title": "길모퉁이의 그녀들과",
+      "catch": "누나들, 좀 너무 무방비하지 않아요?",
+      "lead": [
+        "평범하고 눈에 띄지 않는 대학생인 나는, 아무래도 '무해한 연하'로 보이는 모양이다.",
+        "거리에서 만난 네 명의 연상 여성과 조금씩 가까워져 가는 엿보기 탐색 성인 ADV."
+      ],
+      "status": "DLsite에서 판매 중",
+      "price": "990엔",
+      "sale": "발매 기념 30% OFF (12월 26일 23:59 일본 시간까지)",
+      "buy": "DLsite에서 구매하기",
+      "trial": "체험판 있음 (PC 전용)",
+      "h_pv": "소개 영상",
+      "h_story": "줄거리",
+      "story": [
+        "전투 없음. 아침부터 밤까지 거리를 돌아다니며, 시간대와 호감도에 따라 새로운 장면이 열린다.",
+        "쓰레기를 버리러 나갔다가 마주치고, 비를 피하다 합석하고——얼굴만 아는 사이에서, 방에 초대받는 사이로.",
+        "그리고 그녀들의 맨얼굴을 다 보게 되었을 무렵, '무해한 연하'였던 내가 한 명의 남자로 인식되고——그다음은 누나들이 리드하는 본편으로."
+      ],
+      "h_heroines": "네 명의 히로인",
+      "heroines": [
+        {"img": "chara_shinobu", "name": "아이자와 시노", "meta": "24세", "line": "느긋하고 둔감하다. 실내복 차림의 자신이 어떻게 보이는지 전혀 모른다."},
+        {"img": "chara_natsu", "name": "아야세 나츠", "meta": "38세", "line": "아침 러닝을 마치고 돌아오는 이웃집 부인. 오늘도 땀범벅."},
+        {"img": "chara_miwa", "name": "마시로 미우", "meta": "26세", "line": "밝은 구릿빛 피부의 갸루. 거리감 제로."},
+        {"img": "chara_kei", "name": "미즈시마 케이", "meta": "34세", "line": "여유롭게 사람을 놀리는 그라비아 아이돌."}
+      ],
+      "h_features": "특징",
+      "features": [
+        "탐색×엿보기 거리 맵: 4개의 시간대×호감도로 같은 장소에서도 보이는 것이 달라진다",
+        "이후 전개가 바뀌는 반응 선택지 59곳",
+        "4명 동시 공략: 모두에게 H신과 엔딩 수록",
+        "히로인 풀보이스 (한국어·일본어·영어·중국어 음성)",
+        "움직이는 장면 CG: 갤러리 232장 수록",
+        "갤러리 & 장면 회상: 전체 71장면 (H신 12개 포함)",
+        "Windows / Mac / Android (APK) 지원"
+      ],
+      "h_shots": "게임 화면과 CG",
+      "h_lang": "5개 언어 지원·다국어 음성",
+      "lang_text": "텍스트·UI: 일본어 / 영어 / 중국어 간체 / 중국어 번체 / 한국어. 음성: 일본어 / 영어 / 중국어 / 한국어. 설정에서 언제든지 바꿀 수 있습니다.",
+      "h_spec": "작품 정보",
+      "spec": [
+        ["발매일", "2026년 11월 29일"],
+        ["가격", "990엔"],
+        ["장르", "엿보기 탐색 성인 ADV"],
+        ["OS", "Windows 10/11 (64비트), macOS 11 이상, Android 7.0 이상"],
+        ["용량", "약 1.64GB"],
+        ["판매", "DLsite (독점)"]
+      ],
+      "notes": [
+        "성인용 작품입니다. 등장인물은 모두 성인(20~38세)입니다.",
+        "강제·비동의 묘사는 없습니다. 모자이크 처리되어 있습니다.",
+        "본 작품의 CG·애니메이션·음성·음악 제작에는 생성형 AI를 사용했습니다."
+      ],
+      "zoom_close": "닫기"
+    }
+  }
+}

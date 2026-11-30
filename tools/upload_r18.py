@@ -17,6 +17,7 @@ r"""成人向けサンプル画像を、GitHub を通さずに mixhost の r18/i
   python tools/upload_r18.py E:\\r18_gallery --sync      # ローカルに無い画像はサーバーからも消す
 
 - png / jpg は長辺1200px・WebP品質80に変換してから送る（Pillow が必要: pip install pillow）
+- mp4 は変換せずそのまま送る
 - 送ったあと、同じ場所に list.json（ファイル名の一覧）を書き込む。ページはこれを読んで画像を並べる
 
 成人向けサンプルボイスも同じ仕組みで送れる（--audio を付ける）：
@@ -33,6 +34,7 @@ from pathlib import Path
 
 IMG_EXT = {".webp", ".jpg", ".jpeg", ".png"}
 AUDIO_EXT = {".mp3", ".m4a", ".ogg", ".wav"}
+VIDEO_EXT = {".mp4"}  # 動画は変換せずそのまま送る（ゲーム紹介ページのPVなど）
 REMOTE_BASE = "r18/img"  # FTPアカウントのルート = public_html
 REMOTE_AUDIO = "r18/audio"
 LONG_EDGE = 1200
@@ -90,7 +92,7 @@ def main():
         cid = cdir.name
         if only and cid not in only:
             continue
-        exts = AUDIO_EXT if audio_mode else IMG_EXT
+        exts = AUDIO_EXT if audio_mode else IMG_EXT | VIDEO_EXT
         files = sorted(p for p in cdir.iterdir() if p.suffix.lower() in exts)
         remote = f"{REMOTE_AUDIO if audio_mode else REMOTE_BASE}/{cid}"
         ensure_dir(ftp, remote)
@@ -98,6 +100,8 @@ def main():
         for f in files:
             if audio_mode:
                 name, data = to_audio(f)
+            elif f.suffix.lower() in VIDEO_EXT:
+                name, data = f.name, f.read_bytes()
             else:
                 name, data = f.stem + ".webp", to_webp(f)
             ftp.storbinary(f"STOR {remote}/{name}", io.BytesIO(data))

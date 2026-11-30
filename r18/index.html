@@ -7,7 +7,7 @@
 <title>成人向けコンテンツ | あさりちゃんの部屋</title>
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap">
-<link rel="stylesheet" href="../style.css?v=13">
+<link rel="stylesheet" href="../style.css?v=14">
 <script>
   // 前回「はい」を押していれば、描画前にロックを外す（ゲートが一瞬出るのを防ぐ）
   (function () {
@@ -112,6 +112,27 @@
         <a class="more" href="chara/kisaragi-sayo/">成人向けサンプルを見る</a>
       </div>
     </article>
+    </section>
+    <section id="x-posts" class="wrap x-posts">
+      <h2 class="feature-title">Xの最近のポスト</h2>
+      <div class="x-posts-list">
+        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>夏グラビア-1</p><a href="https://twitter.com/aiASarichan/status/2127023061652344838">2026年11月29日</a></blockquote>
+        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>髪を結ぶ、洗濯物を干す、お風呂を磨く、高い棚に手を伸ばす。</p><a href="https://twitter.com/aiASarichan/status/2126912172395810976">2026年11月29日</a></blockquote>
+        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>キョンシーな真城美羽</p><a href="https://twitter.com/aiASarichan/status/2123245597922926714">2026年11月19日</a></blockquote>
+        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>続きはpixivで！🔞</p><a href="https://twitter.com/aiASarichan/status/2121313922724827359">2026年11月14日</a></blockquote>
+        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>綾瀬奈津-20</p><a href="https://twitter.com/aiASarichan/status/2120120254236099064">2026年11月10日</a></blockquote>
+      </div>
+      <p class="x-posts-more"><a href="https://x.com/aiASarichan" target="_blank" rel="noopener">Xでもっと見る（@aiASarichan）</a></p>
+    <script>
+      // ダークモードなら埋め込みも暗い表示にしてから、Xの埋め込みスクリプトを読み込む
+      (function () {
+        if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
+          document.querySelectorAll(".twitter-tweet").forEach(function (q) { q.setAttribute("data-theme", "dark"); });
+        var s = document.createElement("script");
+        s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8";
+        document.body.appendChild(s);
+      })();
+    </script>
     </section>
   </main>
 

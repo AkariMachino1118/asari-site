@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ja" class="gate-locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- このファイルは tools/build.py が自動で作っています。直接編集せず data/characters.json を直してください -->
+<title>街角の彼女たちと。 | あさりちゃんの部屋</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap">
+<link rel="stylesheet" href="../../../style.css?v=14">
+<script>
+  // 前回「はい」を押していれば、描画前にロックを外す（ゲートが一瞬出るのを防ぐ）
+  (function () {
+    try {
+      var until = Number(localStorage.getItem("ageOkUntil") || 0);
+      if (until > Date.now()) document.documentElement.classList.remove("gate-locked");
+    } catch (e) { /* 保存できない環境では毎回確認 */ }
+  })();
+</script>
+</head>
+<body>
+<!-- ===== 年齢確認ゲート ===== -->
+<section id="age-gate" role="dialog" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <div class="gate-badge">R-18</div>
+    <h1 id="gate-title">年齢確認</h1>
+    <p>この先には、18歳未満の方の閲覧に適さない内容が含まれています。</p>
+    <p>あなたは18歳以上ですか？</p>
+    <p class="note">登場人物はすべて18歳以上です。</p>
+    <p class="note gate-multi">Adults only (18+) / 仅限18岁以上 / 僅限18歲以上 / 18세 이상만</p>
+    <div class="gate-buttons">
+      <button id="gate-yes" type="button">はい（18歳以上）</button>
+      <a id="gate-no" href="../../../">いいえ（トップに戻る）</a>
+    </div>
+    <label class="gate-remember">
+      <input type="checkbox" id="gate-remember" checked>
+      30日間この確認を表示しない
+    </label>
+    <noscript><p class="note">このページの閲覧にはJavaScriptを有効にしてください。</p></noscript>
+  </div>
+</section>
+
+<div id="site">
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-title"><a href="../../">あさりちゃんの部屋 <span class="r18-mark">R-18</span></a></p>
+      <nav class="game-langs" aria-label="Language"><button type="button" data-set-lang="ja">日本語</button><button type="button" data-set-lang="en">English</button><button type="button" data-set-lang="zh-Hans">简体中文</button><button type="button" data-set-lang="zh-Hant">繁體中文</button><button type="button" data-set-lang="ko">한국어</button></nav>
+    </div>
+  </header>
+
+  <main class="wrap game-page">
+    <div class="game-lang" lang="ja" data-lang="ja" hidden>
+      <section class="game-hero">
+        <img class="game-key" src="../../img/game-machikado/key.webp" alt="街角の彼女たちと。">
+        <h1 class="game-title">街角の彼女たちと。</h1>
+        <p class="game-catch">お姉さんたち、ちょっと無防備すぎませんか。</p>
+        <div class="game-lead"><p>冴えない大学生の僕は、どうやら「無害な年下」に見えるらしい。</p><p>街で出会う4人のお姉さんと、少しずつ距離が縮まっていく覗き見探索アダルトADV。</p></div>
+        <div class="game-buy">
+        <p class="game-status">DLsiteにて発売中 <span class="game-price">990円</span></p>
+        <p class="game-sale" data-until="2026-12-26T23:59:00+09:00" hidden>発売記念 30%OFF：693円（12月26日 23:59まで）</p>
+        <a class="game-buy-button" href="https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html" target="_blank" rel="noopener">DLsiteで購入する</a>
+        <p class="game-trial">体験版あり（PCのみ）</p>
+      </div>
+      </section>
+      <section>
+        <h2>紹介動画</h2>
+        <video class="game-pv" src="../../img/game-machikado/pv.mp4" poster="../../img/game-machikado/pv_poster.webp" controls playsinline preload="none"></video>
+      </section>
+      <section>
+        <h2>あらすじ</h2>
+        <div class="game-text"><p>戦闘なし。朝・昼・夕方・夜と時間を進めながら街を回り、好感度と時間帯の組み合わせで新しいシーンを解放。</p><p>ゴミ出しで鉢合わせたり、雨宿りで相席になったり。顔見知りから、部屋に上がる仲へ。</p><p>そして、その人の素顔をひと通り見届けたころ。ただの「無害な年下」だったはずの僕が、ちゃんと一人の男だと気づかれて——そこから先は、お姉さんたちにリードされっぱなしの本編へ。</p></div>
+      </section>
+      <section>
+        <h2>4人のヒロイン</h2>
+        <ul class="game-heroines">
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_shinobu.webp" alt="相沢志乃" loading="lazy">
+          <p class="gh-name">相沢志乃 <span>24歳 ／ 自宅・図書館・カフェ</span></p>
+          <p class="gh-line">本人はたぶん、何も気づいていない。天然でマイペース。無防備な部屋着姿が多いのに、本人にその自覚はゼロ。</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_natsu.webp" alt="綾瀬奈津" loading="lazy">
+          <p class="gh-name">綾瀬奈津 <span>38歳 ／ マンション・市民プール・公園</span></p>
+          <p class="gh-line">ランニング帰りのご近所さん、今日も汗だく。面倒見が良くて話しやすいけど、旦那さんとはちょっと会話が少なめらしい。</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_miwa.webp" alt="真城美羽" loading="lazy">
+          <p class="gh-name">真城美羽 <span>26歳 ／ ショッピングモール・ジム・カフェ</span></p>
+          <p class="gh-line">距離が近い。とにかく近い。誰とでもすぐ仲良くなる小麦肌ギャル。実は、一人の夜が苦手な寂しがり屋。</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_kei.webp" alt="水嶋ケイ" loading="lazy">
+          <p class="gh-name">水嶋ケイ <span>34歳 ／ 撮影スタジオ・ジム・ホテルラウンジ</span></p>
+          <p class="gh-line">からかわれているのは、たぶん僕のほう。余裕たっぷりのグラビアアイドル。</p>
+        </li>
+        </ul>
+      </section>
+      <section>
+        <h2>ゲームの特徴</h2>
+        <ul class="game-features"><li>探索×覗き見の街マップ：4つの時間帯×好感度で、同じ場所でも見えるものが変わる</li><li>選べる反応、59か所：見えてしまった瞬間の反応を3択で選び、その後のモノローグやひと言が変わる</li><li>4人同時並行攻略：全員に本編（Hシーン）とエンディングを収録</li><li>ヒロインフルボイス（主人公はボイスなし）</li><li>動くシーンCG：ギャラリー収録232枚。多くはループアニメーション</li><li>ギャラリー＆シーン回想：全71シーン（Hシーン12本を含む）</li><li>Windows / Mac / Android（APK）対応</li></ul>
+      </section>
+      <section>
+        <h2>ゲーム画面とCG</h2>
+        <div class="game-shots"><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s01.webp"><img src="../../img/game-machikado/s01.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s02.webp"><img src="../../img/game-machikado/s02.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s03.webp"><img src="../../img/game-machikado/s03.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s04.webp"><img src="../../img/game-machikado/s04.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s05.webp"><img src="../../img/game-machikado/s05.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s06.webp"><img src="../../img/game-machikado/s06.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s07.webp"><img src="../../img/game-machikado/s07.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s08.webp"><img src="../../img/game-machikado/s08.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s09.webp"><img src="../../img/game-machikado/s09.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s10.webp"><img src="../../img/game-machikado/s10.webp" alt="" loading="lazy"></button></div>
+      </section>
+      <section>
+        <h2>5言語対応・多言語ボイス</h2>
+        <p class="game-text">テキスト・UIは 日本語／English／简体中文／繁體中文／한국어。ボイスは 日本語／English／中文／한국어 を収録。ゲーム内の設定からいつでも切り替えられます。</p>
+        <img class="game-langimg" src="../../img/game-machikado/lang.webp" alt="" loading="lazy">
+      </section>
+      <section>
+        <h2>作品情報</h2>
+        <dl class="profile-list"><div><dt>発売日</dt><dd>2026年11月29日</dd></div><div><dt>価格</dt><dd>990円（税込）</dd></div><div><dt>ジャンル</dt><dd>覗き見探索アダルトADV</dd></div><div><dt>対応OS</dt><dd>Windows 10 / 11（64bit）、macOS 11以降、Android 7.0以降推奨</dd></div><div><dt>容量</dt><dd>約1.64GB</dd></div><div><dt>販売</dt><dd>DLsite（専売）</dd></div></dl>
+        <ul class="game-notes"><li>成人向け作品です。登場人物は全員18歳以上（20〜38歳）の成人です。</li><li>強制・非合意の描写はありません。性器・結合部にはモザイク処理を施しています。</li><li>CG・アニメーション・ボイス・BGMの制作に生成AIを使用しています（一部の効果音・ボイスは市販素材）。</li></ul>
+        <div class="game-buy">
+        <p class="game-status">DLsiteにて発売中 <span class="game-price">990円</span></p>
+        <p class="game-sale" data-until="2026-12-26T23:59:00+09:00" hidden>発売記念 30%OFF：693円（12月26日 23:59まで）</p>
+        <a class="game-buy-button" href="https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html" target="_blank" rel="noopener">DLsiteで購入する</a>
+        <p class="game-trial">体験版あり（PCのみ）</p>
+      </div>
+      </section>
+    </div>
+    <div class="game-lang" lang="en" data-lang="en" hidden>
+      <section class="game-hero">
+        <img class="game-key" src="../../img/game-machikado/key.webp" alt="The Girls Around the Corner">
+        <h1 class="game-title">The Girls Around the Corner</h1>
+        <p class="game-catch">Aren&#x27;t these older women a little too unguarded?</p>
+        <div class="game-lead"><p>I&#x27;m a plain, unremarkable college student, and apparently I look like &quot;a harmless younger guy.&quot;</p><p>A peeping-and-exploration adult adventure about getting closer to four older women around town.</p></div>
+        <div class="game-buy">
+        <p class="game-status">Now on sale at DLsite <span class="game-price">JPY 990</span></p>
+        <p class="game-sale" data-until="2026-12-26T23:59:00+09:00" hidden>Launch sale 30% OFF until Dec 26, 23:59 (JST)</p>
+        <a class="game-buy-button" href="https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html/?locale=en_US" target="_blank" rel="noopener">Buy on DLsite</a>
+        <p class="game-trial">Free trial available (PC only)</p>
+      </div>
+      </section>
+      <section>
+        <h2>Trailer</h2>
+        <video class="game-pv" src="../../img/game-machikado/pv.mp4" poster="../../img/game-machikado/pv_poster.webp" controls playsinline preload="none"></video>
+      </section>
+      <section>
+        <h2>Story</h2>
+        <div class="game-text"><p>No combat. Wander the town from morning to night, and unlock new scenes depending on the time of day and each heroine&#x27;s affection.</p><p>Bumping into her at the garbage spot, sharing a table while waiting out the rain — from familiar faces to being invited into their rooms.</p><p>And once you&#x27;ve seen who they really are, the &quot;harmless younger guy&quot; gets noticed as a man — and from there, the older women take the lead.</p></div>
+      </section>
+      <section>
+        <h2>Four Heroines</h2>
+        <ul class="game-heroines">
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_shinobu.webp" alt="Shino Aizawa" loading="lazy">
+          <p class="gh-name">Shino Aizawa <span>24</span></p>
+          <p class="gh-line">Laid-back and oblivious. She has no idea how she looks in her loungewear.</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_natsu.webp" alt="Natsu Ayase" loading="lazy">
+          <p class="gh-name">Natsu Ayase <span>38</span></p>
+          <p class="gh-line">The friendly neighbor back from her morning run, drenched in sweat again.</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_miwa.webp" alt="Miu Mashiro" loading="lazy">
+          <p class="gh-name">Miu Mashiro <span>26</span></p>
+          <p class="gh-line">A sunny, tanned gal with zero sense of personal space.</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_kei.webp" alt="Kei Mizushima" loading="lazy">
+          <p class="gh-name">Kei Mizushima <span>34</span></p>
+          <p class="gh-line">A gravure idol who teases you with total composure.</p>
+        </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Features</h2>
+        <ul class="game-features"><li>Explore the town map: 4 times of day × affection change what you can see</li><li>59 reaction choices that change what happens next</li><li>Pursue all four at once — each has her own H-scenes and ending</li><li>Fully voiced heroines (English, Chinese, Korean and Japanese voices)</li><li>Animated scene CGs — 232 images in the gallery</li><li>Gallery &amp; scene replay: 71 scenes including 12 H-scenes</li><li>Windows / Mac / Android (APK)</li></ul>
+      </section>
+      <section>
+        <h2>Screenshots</h2>
+        <div class="game-shots"><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s01.webp"><img src="../../img/game-machikado/s01.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s02.webp"><img src="../../img/game-machikado/s02.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s03.webp"><img src="../../img/game-machikado/s03.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s04.webp"><img src="../../img/game-machikado/s04.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s05.webp"><img src="../../img/game-machikado/s05.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s06.webp"><img src="../../img/game-machikado/s06.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s07.webp"><img src="../../img/game-machikado/s07.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s08.webp"><img src="../../img/game-machikado/s08.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s09.webp"><img src="../../img/game-machikado/s09.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s10.webp"><img src="../../img/game-machikado/s10.webp" alt="" loading="lazy"></button></div>
+      </section>
+      <section>
+        <h2>5 languages &amp; multilingual voices</h2>
+        <p class="game-text">Text &amp; UI: Japanese / English / Simplified Chinese / Traditional Chinese / Korean. Voices: Japanese / English / Chinese / Korean. Switch any time in the settings.</p>
+        <img class="game-langimg" src="../../img/game-machikado/lang.webp" alt="" loading="lazy">
+      </section>
+      <section>
+        <h2>Info</h2>
+        <dl class="profile-list"><div><dt>Release</dt><dd>Nov 29, 2026</dd></div><div><dt>Price</dt><dd>JPY 990</dd></div><div><dt>Genre</dt><dd>Adult adventure (exploration / peeping)</dd></div><div><dt>OS</dt><dd>Windows 10/11 (64-bit), macOS 11+, Android 7.0+</dd></div><div><dt>Size</dt><dd>approx. 1.64 GB</dd></div><div><dt>Store</dt><dd>DLsite (exclusive)</dd></div></dl>
+        <ul class="game-notes"><li>Adult content. All characters are adults (20–38).</li><li>No non-consensual content. Mosaic censorship applied.</li><li>Generative AI was used to create the CGs, animations, voices and music.</li></ul>
+        <div class="game-buy">
+        <p class="game-status">Now on sale at DLsite <span class="game-price">JPY 990</span></p>
+        <p class="game-sale" data-until="2026-12-26T23:59:00+09:00" hidden>Launch sale 30% OFF until Dec 26, 23:59 (JST)</p>
+        <a class="game-buy-button" href="https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html/?locale=en_US" target="_blank" rel="noopener">Buy on DLsite</a>
+        <p class="game-trial">Free trial available (PC only)</p>
+      </div>
+      </section>
+    </div>
+    <div class="game-lang" lang="zh-Hans" data-lang="zh-Hans" hidden>
+      <section class="game-hero">
+        <img class="game-key" src="../../img/game-machikado/key.webp" alt="街角的她们">
+        <h1 class="game-title">街角的她们</h1>
+        <p class="game-catch">姐姐们，是不是有点太不设防了？</p>
+        <div class="game-lead"><p>平凡又不起眼的大学生“我”，好像被大家当成了“人畜无害、比她们小的男人”。</p><p>和街上遇到的四位年长女性慢慢拉近距离的偷看探索成人ADV。</p></div>
+        <div class="game-buy">
+        <p class="game-status">DLsite 好评发售中 <span class="game-price">990日元</span></p>
+        <p class="game-sale" data-until="2026-12-26T23:59:00+09:00" hidden>发售纪念 30%OFF（至 12月26日 23:59 日本时间）</p>
+        <a class="game-buy-button" href="https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html/?locale=zh_CN" target="_blank" rel="noopener">前往 DLsite 购买</a>
+        <p class="game-trial">提供体验版（仅限PC）</p>
+      </div>
+      </section>
+      <section>
+        <h2>宣传视频</h2>
+        <video class="game-pv" src="../../img/game-machikado/pv.mp4" poster="../../img/game-machikado/pv_poster.webp" controls playsinline preload="none"></video>
+      </section>
+      <section>
+        <h2>故事</h2>
+        <div class="game-text"><p>没有战斗。从早到晚在街上闲逛，根据时间段和好感度解锁新的场景。</p><p>倒垃圾时撞个正着，躲雨时拼桌而坐——从点头之交，到被邀请进她的房间。</p><p>当你看遍了她们不设防的真实一面，那个“人畜无害的弟弟”终于被当成了一个男人——接下来，就交给姐姐们来主导吧。</p></div>
+      </section>
+      <section>
+        <h2>四位女主角</h2>
+        <ul class="game-heroines">
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_shinobu.webp" alt="相泽志乃" loading="lazy">
+          <p class="gh-name">相泽志乃 <span>24岁</span></p>
+          <p class="gh-line">慢条斯理又迟钝，完全没意识到自己穿家居服时的样子。</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_natsu.webp" alt="绫濑奈津" loading="lazy">
+          <p class="gh-name">绫濑奈津 <span>38岁</span></p>
+          <p class="gh-line">晨跑归来的邻居太太，今天也是一身汗。</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_miwa.webp" alt="真城美羽" loading="lazy">
+          <p class="gh-name">真城美羽 <span>26岁</span></p>
+          <p class="gh-line">开朗的小麦肤色辣妹，距离感为零。</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_kei.webp" alt="水岛庆" loading="lazy">
+          <p class="gh-name">水岛庆 <span>34岁</span></p>
+          <p class="gh-line">从容不迫、以逗弄你为乐的写真偶像。</p>
+        </li>
+        </ul>
+      </section>
+      <section>
+        <h2>特色</h2>
+        <ul class="game-features"><li>探索×偷看的城市地图：4个时间段×好感度，同一地点能看到的内容也不同</li><li>59处会改变后续发展的反应选项</li><li>四人同时攻略：每人都有H场景与结局</li><li>女主角全程语音（中文／日语／英语／韩语配音）</li><li>动态场景CG：图鉴收录232张</li><li>图鉴与场景回想：共71个场景（含12个H场景）</li><li>支持 Windows / Mac / Android（APK）</li></ul>
+      </section>
+      <section>
+        <h2>游戏画面与CG</h2>
+        <div class="game-shots"><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s01.webp"><img src="../../img/game-machikado/s01.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s02.webp"><img src="../../img/game-machikado/s02.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s03.webp"><img src="../../img/game-machikado/s03.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s04.webp"><img src="../../img/game-machikado/s04.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s05.webp"><img src="../../img/game-machikado/s05.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s06.webp"><img src="../../img/game-machikado/s06.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s07.webp"><img src="../../img/game-machikado/s07.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s08.webp"><img src="../../img/game-machikado/s08.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s09.webp"><img src="../../img/game-machikado/s09.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s10.webp"><img src="../../img/game-machikado/s10.webp" alt="" loading="lazy"></button></div>
+      </section>
+      <section>
+        <h2>支持5种语言・多语言配音</h2>
+        <p class="game-text">文本・界面：日语／英语／简体中文／繁体中文／韩语。语音：日语／英语／中文／韩语。可随时在设置中切换。</p>
+        <img class="game-langimg" src="../../img/game-machikado/lang.webp" alt="" loading="lazy">
+      </section>
+      <section>
+        <h2>作品信息</h2>
+        <dl class="profile-list"><div><dt>发售日</dt><dd>2026年11月29日</dd></div><div><dt>价格</dt><dd>990日元</dd></div><div><dt>类型</dt><dd>偷看探索成人ADV</dd></div><div><dt>系统</dt><dd>Windows 10/11（64位）、macOS 11以上、Android 7.0以上</dd></div><div><dt>容量</dt><dd>约1.64GB</dd></div><div><dt>销售</dt><dd>DLsite（独占）</dd></div></dl>
+        <ul class="game-notes"><li>本作为成人向作品。登场人物均为成年人（20～38岁）。</li><li>无强迫・非自愿内容。已施加马赛克处理。</li><li>本作的CG、动画、语音与音乐制作使用了生成式AI。</li></ul>
+        <div class="game-buy">
+        <p class="game-status">DLsite 好评发售中 <span class="game-price">990日元</span></p>
+        <p class="game-sale" data-until="2026-12-26T23:59:00+09:00" hidden>发售纪念 30%OFF（至 12月26日 23:59 日本时间）</p>
+        <a class="game-buy-button" href="https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html/?locale=zh_CN" target="_blank" rel="noopener">前往 DLsite 购买</a>
+        <p class="game-trial">提供体验版（仅限PC）</p>
+      </div>
+      </section>
+    </div>
+    <div class="game-lang" lang="zh-Hant" data-lang="zh-Hant" hidden>
+      <section class="game-hero">
+        <img class="game-key" src="../../img/game-machikado/key.webp" alt="街角的她們">
+        <h1 class="game-title">街角的她們</h1>
+        <p class="game-catch">姊姊們，是不是有點太不設防了？</p>
+        <div class="game-lead"><p>平凡又不起眼的大學生「我」，好像被大家當成了「人畜無害、比她們小的男人」。</p><p>和街上遇到的四位年長女性慢慢拉近距離的偷看探索成人ADV。</p></div>
+        <div class="game-buy">
+        <p class="game-status">DLsite 好評發售中 <span class="game-price">990日圓</span></p>
+        <p class="game-sale" data-until="2026-12-26T23:59:00+09:00" hidden>發售紀念 30%OFF（至 12月26日 23:59 日本時間）</p>
+        <a class="game-buy-button" href="https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html/?locale=zh_TW" target="_blank" rel="noopener">前往 DLsite 購買</a>
+        <p class="game-trial">提供體驗版（僅限PC）</p>
+      </div>
+      </section>
+      <section>
+        <h2>宣傳影片</h2>
+        <video class="game-pv" src="../../img/game-machikado/pv.mp4" poster="../../img/game-machikado/pv_poster.webp" controls playsinline preload="none"></video>
+      </section>
+      <section>
+        <h2>故事</h2>
+        <div class="game-text"><p>沒有戰鬥。從早到晚在街上閒逛，依照時段和好感度解鎖新的場景。</p><p>倒垃圾時撞個正著，躲雨時併桌而坐——從點頭之交，到被邀請進她的房間。</p><p>當你看遍了她們不設防的真實一面，那個「人畜無害的弟弟」終於被當成了一個男人——接下來，就交給姊姊們來主導吧。</p></div>
+      </section>
+      <section>
+        <h2>四位女主角</h2>
+        <ul class="game-heroines">
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_shinobu.webp" alt="相澤志乃" loading="lazy">
+          <p class="gh-name">相澤志乃 <span>24歲</span></p>
+          <p class="gh-line">慢條斯理又遲鈍，完全沒意識到自己穿居家服時的樣子。</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_natsu.webp" alt="綾瀨奈津" loading="lazy">
+          <p class="gh-name">綾瀨奈津 <span>38歲</span></p>
+          <p class="gh-line">晨跑歸來的鄰居太太，今天也是一身汗。</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_miwa.webp" alt="真城美羽" loading="lazy">
+          <p class="gh-name">真城美羽 <span>26歲</span></p>
+          <p class="gh-line">開朗的小麥膚色辣妹，距離感為零。</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_kei.webp" alt="水嶋慶" loading="lazy">
+          <p class="gh-name">水嶋慶 <span>34歲</span></p>
+          <p class="gh-line">從容不迫、以捉弄你為樂的寫真偶像。</p>
+        </li>
+        </ul>
+      </section>
+      <section>
+        <h2>特色</h2>
+        <ul class="game-features"><li>探索×偷看的城市地圖：4個時段×好感度，同一地點能看到的內容也不同</li><li>59處會改變後續發展的反應選項</li><li>四人同時攻略：每人都有H場景與結局</li><li>女主角全程語音（中文／日語／英語／韓語配音）</li><li>動態場景CG：圖鑑收錄232張</li><li>圖鑑與場景回想：共71個場景（含12個H場景）</li><li>支援 Windows / Mac / Android（APK）</li></ul>
+      </section>
+      <section>
+        <h2>遊戲畫面與CG</h2>
+        <div class="game-shots"><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s01.webp"><img src="../../img/game-machikado/s01.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s02.webp"><img src="../../img/game-machikado/s02.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s03.webp"><img src="../../img/game-machikado/s03.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s04.webp"><img src="../../img/game-machikado/s04.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s05.webp"><img src="../../img/game-machikado/s05.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s06.webp"><img src="../../img/game-machikado/s06.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s07.webp"><img src="../../img/game-machikado/s07.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s08.webp"><img src="../../img/game-machikado/s08.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s09.webp"><img src="../../img/game-machikado/s09.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s10.webp"><img src="../../img/game-machikado/s10.webp" alt="" loading="lazy"></button></div>
+      </section>
+      <section>
+        <h2>支援5種語言・多語言配音</h2>
+        <p class="game-text">文字・介面：日語／英語／簡體中文／繁體中文／韓語。語音：日語／英語／中文／韓語。可隨時在設定中切換。</p>
+        <img class="game-langimg" src="../../img/game-machikado/lang.webp" alt="" loading="lazy">
+      </section>
+      <section>
+        <h2>作品資訊</h2>
+        <dl class="profile-list"><div><dt>發售日</dt><dd>2026年11月29日</dd></div><div><dt>價格</dt><dd>990日圓</dd></div><div><dt>類型</dt><dd>偷看探索成人ADV</dd></div><div><dt>系統</dt><dd>Windows 10/11（64位元）、macOS 11以上、Android 7.0以上</dd></div><div><dt>容量</dt><dd>約1.64GB</dd></div><div><dt>販售</dt><dd>DLsite（獨佔）</dd></div></dl>
+        <ul class="game-notes"><li>本作為成人向作品。登場人物皆為成年人（20～38歲）。</li><li>無強迫・非自願內容。已施加馬賽克處理。</li><li>本作的CG、動畫、語音與音樂製作使用了生成式AI。</li></ul>
+        <div class="game-buy">
+        <p class="game-status">DLsite 好評發售中 <span class="game-price">990日圓</span></p>
+        <p class="game-sale" data-until="2026-12-26T23:59:00+09:00" hidden>發售紀念 30%OFF（至 12月26日 23:59 日本時間）</p>
+        <a class="game-buy-button" href="https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html/?locale=zh_TW" target="_blank" rel="noopener">前往 DLsite 購買</a>
+        <p class="game-trial">提供體驗版（僅限PC）</p>
+      </div>
+      </section>
+    </div>
+    <div class="game-lang" lang="ko" data-lang="ko" hidden>
+      <section class="game-hero">
+        <img class="game-key" src="../../img/game-machikado/key.webp" alt="길모퉁이의 그녀들과">
+        <h1 class="game-title">길모퉁이의 그녀들과</h1>
+        <p class="game-catch">누나들, 좀 너무 무방비하지 않아요?</p>
+        <div class="game-lead"><p>평범하고 눈에 띄지 않는 대학생인 나는, 아무래도 &#x27;무해한 연하&#x27;로 보이는 모양이다.</p><p>거리에서 만난 네 명의 연상 여성과 조금씩 가까워져 가는 엿보기 탐색 성인 ADV.</p></div>
+        <div class="game-buy">
+        <p class="game-status">DLsite에서 판매 중 <span class="game-price">990엔</span></p>
+        <p class="game-sale" data-until="2026-12-26T23:59:00+09:00" hidden>발매 기념 30% OFF (12월 26일 23:59 일본 시간까지)</p>
+        <a class="game-buy-button" href="https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html/?locale=ko_KR" target="_blank" rel="noopener">DLsite에서 구매하기</a>
+        <p class="game-trial">체험판 있음 (PC 전용)</p>
+      </div>
+      </section>
+      <section>
+        <h2>소개 영상</h2>
+        <video class="game-pv" src="../../img/game-machikado/pv.mp4" poster="../../img/game-machikado/pv_poster.webp" controls playsinline preload="none"></video>
+      </section>
+      <section>
+        <h2>줄거리</h2>
+        <div class="game-text"><p>전투 없음. 아침부터 밤까지 거리를 돌아다니며, 시간대와 호감도에 따라 새로운 장면이 열린다.</p><p>쓰레기를 버리러 나갔다가 마주치고, 비를 피하다 합석하고——얼굴만 아는 사이에서, 방에 초대받는 사이로.</p><p>그리고 그녀들의 맨얼굴을 다 보게 되었을 무렵, &#x27;무해한 연하&#x27;였던 내가 한 명의 남자로 인식되고——그다음은 누나들이 리드하는 본편으로.</p></div>
+      </section>
+      <section>
+        <h2>네 명의 히로인</h2>
+        <ul class="game-heroines">
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_shinobu.webp" alt="아이자와 시노" loading="lazy">
+          <p class="gh-name">아이자와 시노 <span>24세</span></p>
+          <p class="gh-line">느긋하고 둔감하다. 실내복 차림의 자신이 어떻게 보이는지 전혀 모른다.</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_natsu.webp" alt="아야세 나츠" loading="lazy">
+          <p class="gh-name">아야세 나츠 <span>38세</span></p>
+          <p class="gh-line">아침 러닝을 마치고 돌아오는 이웃집 부인. 오늘도 땀범벅.</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_miwa.webp" alt="마시로 미우" loading="lazy">
+          <p class="gh-name">마시로 미우 <span>26세</span></p>
+          <p class="gh-line">밝은 구릿빛 피부의 갸루. 거리감 제로.</p>
+        </li>
+        <li class="game-heroine">
+          <img src="../../img/game-machikado/chara_kei.webp" alt="미즈시마 케이" loading="lazy">
+          <p class="gh-name">미즈시마 케이 <span>34세</span></p>
+          <p class="gh-line">여유롭게 사람을 놀리는 그라비아 아이돌.</p>
+        </li>
+        </ul>
+      </section>
+      <section>
+        <h2>특징</h2>
+        <ul class="game-features"><li>탐색×엿보기 거리 맵: 4개의 시간대×호감도로 같은 장소에서도 보이는 것이 달라진다</li><li>이후 전개가 바뀌는 반응 선택지 59곳</li><li>4명 동시 공략: 모두에게 H신과 엔딩 수록</li><li>히로인 풀보이스 (한국어·일본어·영어·중국어 음성)</li><li>움직이는 장면 CG: 갤러리 232장 수록</li><li>갤러리 &amp; 장면 회상: 전체 71장면 (H신 12개 포함)</li><li>Windows / Mac / Android (APK) 지원</li></ul>
+      </section>
+      <section>
+        <h2>게임 화면과 CG</h2>
+        <div class="game-shots"><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s01.webp"><img src="../../img/game-machikado/s01.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s02.webp"><img src="../../img/game-machikado/s02.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s03.webp"><img src="../../img/game-machikado/s03.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s04.webp"><img src="../../img/game-machikado/s04.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s05.webp"><img src="../../img/game-machikado/s05.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s06.webp"><img src="../../img/game-machikado/s06.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s07.webp"><img src="../../img/game-machikado/s07.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s08.webp"><img src="../../img/game-machikado/s08.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s09.webp"><img src="../../img/game-machikado/s09.webp" alt="" loading="lazy"></button><button class="g-item game-shot" type="button" data-full="../../img/game-machikado/s10.webp"><img src="../../img/game-machikado/s10.webp" alt="" loading="lazy"></button></div>
+      </section>
+      <section>
+        <h2>5개 언어 지원·다국어 음성</h2>
+        <p class="game-text">텍스트·UI: 일본어 / 영어 / 중국어 간체 / 중국어 번체 / 한국어. 음성: 일본어 / 영어 / 중국어 / 한국어. 설정에서 언제든지 바꿀 수 있습니다.</p>
+        <img class="game-langimg" src="../../img/game-machikado/lang.webp" alt="" loading="lazy">
+      </section>
+      <section>
+        <h2>작품 정보</h2>
+        <dl class="profile-list"><div><dt>발매일</dt><dd>2026년 11월 29일</dd></div><div><dt>가격</dt><dd>990엔</dd></div><div><dt>장르</dt><dd>엿보기 탐색 성인 ADV</dd></div><div><dt>OS</dt><dd>Windows 10/11 (64비트), macOS 11 이상, Android 7.0 이상</dd></div><div><dt>용량</dt><dd>약 1.64GB</dd></div><div><dt>판매</dt><dd>DLsite (독점)</dd></div></dl>
+        <ul class="game-notes"><li>성인용 작품입니다. 등장인물은 모두 성인(20~38세)입니다.</li><li>강제·비동의 묘사는 없습니다. 모자이크 처리되어 있습니다.</li><li>본 작품의 CG·애니메이션·음성·음악 제작에는 생성형 AI를 사용했습니다.</li></ul>
+        <div class="game-buy">
+        <p class="game-status">DLsite에서 판매 중 <span class="game-price">990엔</span></p>
+        <p class="game-sale" data-until="2026-12-26T23:59:00+09:00" hidden>발매 기념 30% OFF (12월 26일 23:59 일본 시간까지)</p>
+        <a class="game-buy-button" href="https://www.dlsite.com/aix-touch/work/=/product_id/RJ01764531.html/?locale=ko_KR" target="_blank" rel="noopener">DLsite에서 구매하기</a>
+        <p class="game-trial">체험판 있음 (PC 전용)</p>
+      </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="viewer" id="viewer"><img id="viewer-img" alt=""><button class="viewer-close" type="button" id="viewer-close">×</button></dialog>
+
+  <footer class="site-footer">
+    <div class="wrap"><p><a class="adult-link" href="../../">あさりちゃんの部屋 R-18</a> ／ <a class="adult-link" href="../../../">全年齢のトップ</a></p><p>&copy; あさりちゃんの部屋</p></div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById("gate-yes").addEventListener("click", function () {
+    if (document.getElementById("gate-remember").checked) {
+      try { localStorage.setItem("ageOkUntil", String(Date.now() + 30 * 864e5)); } catch (e) {}
+    }
+    document.documentElement.classList.remove("gate-locked");
+    window.scrollTo(0, 0);
+  });
+</script>
+<script>
+  // 言語の切り替え：?lang= → 前回の選択 → ブラウザの言語 → 日本語
+  (function () {
+    var blocks = document.querySelectorAll(".game-lang");
+    var btns = document.querySelectorAll("[data-set-lang]");
+    function pick(code) {
+      var found = false;
+      blocks.forEach(function (b) { var on = b.dataset.lang === code; b.hidden = !on; if (on) found = true; });
+      if (!found) return pick("ja");
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.setLang === code ? "true" : "false"); });
+      document.documentElement.lang = code;
+      try { localStorage.setItem("gameLang", code); } catch (e) {}
+    }
+    function guess() {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q) return q;
+      try { var s = localStorage.getItem("gameLang"); if (s) return s; } catch (e) {}
+      var n = (navigator.language || "ja").toLowerCase();
+      if (n.indexOf("ja") === 0) return "ja";
+      if (n.indexOf("ko") === 0) return "ko";
+      if (n.indexOf("zh") === 0) return /tw|hk|mo|hant/.test(n) ? "zh-Hant" : "zh-Hans";
+      return "en";
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.setLang); }); });
+    pick(guess());
+
+    // セール表示は期限まで
+    document.querySelectorAll(".game-sale").forEach(function (el) {
+      if (Date.now() < Date.parse(el.dataset.until)) el.hidden = false;
+    });
+
+    // スクリーンショットの拡大
+    var v = document.getElementById("viewer"), vi = document.getElementById("viewer-img");
+    document.querySelectorAll(".game-shot").forEach(function (b) {
+      b.addEventListener("click", function () { vi.src = b.dataset.full; v.showModal(); });
+    });
+    document.getElementById("viewer-close").addEventListener("click", function () { v.close(); });
+    v.addEventListener("click", function (ev) { if (ev.target === v) v.close(); });
+  })();
+</script>
+</body>
+</html>

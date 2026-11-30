@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap">
 <!-- CSSを変えたら ?v= の数字を上げる（古いCSSが残らないように） -->
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -34,11 +34,23 @@
     <nav class="contents" aria-label="目次">
       <h2 class="contents-title">目次</h2>
       <ul>
+        <li><a href="#game"><span class="c-name">発売中のゲーム</span><span class="c-note">街角の彼女たちと。</span></a></li>
         <li><a href="#chara"><span class="c-name">キャラクター大図鑑</span><span class="c-note">主なキャラクターのプロフィール</span></a></li>
         <li><a href="#log"><span class="c-name">制作ログ</span><span class="c-note">サイトとゲームの更新記録</span></a></li>
         <li><a href="#links"><span class="c-name">リンク</span><span class="c-note">Xとpixiv</span></a></li>
       </ul>
     </nav>
+  </section>
+
+  <!-- ===== 発売中のゲーム（全年齢なので文字だけ。紹介ページは年齢確認の先） ===== -->
+  <section id="game" class="wrap">
+    <h2 class="feature-title">発売中のゲーム</h2>
+    <div class="game-entry">
+      <p class="ge-title">街角の彼女たちと。</p>
+      <p class="ge-meta">2026年11月29日発売 ／ DLsite ／ Windows・Mac・Android ／ 5言語対応</p>
+      <p class="ge-desc">美羽・奈津・志乃・ケイの4人と、街を歩きながら少しずつ仲良くなっていくアドベンチャーゲームです。紹介ページは成人向けのため、年齢確認があります。</p>
+      <a class="adult-button" href="r18/game/machikado/"><span class="adult-badge">R-18</span>ゲームの紹介ページへ</a>
+    </div>
   </section>
 
   <!-- ===== キャラクター大図鑑 ===== -->
@@ -122,6 +134,7 @@
     <h2 class="feature-title">制作ログ</h2>
     <ul class="log-list">
       <!-- 新しいものを上に追加 -->
+      <li><time datetime="2026-11-29">11月29日</time><span>ゲーム「街角の彼女たちと。」をDLsiteで発売しました。</span></li>
       <li><time datetime="2026-11-25">11月25日</time><span>キャラクター大図鑑に6人の立ち絵を追加しました。</span></li>
       <li><time datetime="2026-11-23">11月23日</time><span>サイトを開設しました。</span></li>
     </ul>
@@ -129,6 +142,27 @@
 
   <!-- ===== Xのポスト（data/x_posts.json の top から tools/build.py が自動で入れる。ここは手で編集しない） ===== -->
   <!-- X_POSTS:START -->
+  <section id="x-posts" class="wrap x-posts">
+    <h2 class="feature-title">Xの最近のポスト</h2>
+    <div class="x-posts-list">
+      <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>夏グラビア-1</p><a href="https://twitter.com/aiASarichan/status/2127023061652344838">2026年11月29日</a></blockquote>
+      <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>髪を結ぶ、洗濯物を干す、お風呂を磨く、高い棚に手を伸ばす。</p><a href="https://twitter.com/aiASarichan/status/2126912172395810976">2026年11月29日</a></blockquote>
+      <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>キョンシーな真城美羽</p><a href="https://twitter.com/aiASarichan/status/2123245597922926714">2026年11月19日</a></blockquote>
+      <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>続きはpixivで！🔞</p><a href="https://twitter.com/aiASarichan/status/2121313922724827359">2026年11月14日</a></blockquote>
+      <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>綾瀬奈津-20</p><a href="https://twitter.com/aiASarichan/status/2120120254236099064">2026年11月10日</a></blockquote>
+    </div>
+    <p class="x-posts-more"><a href="https://x.com/aiASarichan" target="_blank" rel="noopener">Xでもっと見る（@aiASarichan）</a></p>
+  <script>
+    // ダークモードなら埋め込みも暗い表示にしてから、Xの埋め込みスクリプトを読み込む
+    (function () {
+      if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
+        document.querySelectorAll(".twitter-tweet").forEach(function (q) { q.setAttribute("data-theme", "dark"); });
+      var s = document.createElement("script");
+      s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8";
+      document.body.appendChild(s);
+    })();
+  </script>
+  </section>
   <!-- X_POSTS:END -->
 
   <!-- ===== リンク ===== -->
