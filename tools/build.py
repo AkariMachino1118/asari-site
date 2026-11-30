@@ -541,8 +541,11 @@ X_DATA = ROOT / "data" / "x_posts.json"
 def x_posts(kind: str):
     if not X_DATA.exists():
         return []
-    posts = json.loads(X_DATA.read_text(encoding="utf-8")).get(kind, [])
-    return [p for p in posts if p.get("url")]
+    data = json.loads(X_DATA.read_text(encoding="utf-8"))
+    posts = [p for p in data.get(kind, []) if p.get("url")]
+    if kind == "top":
+        posts = posts[: int(data.get("top_limit", 5))]  # トップは最新の数件だけ
+    return posts
 
 
 def x_embed_block(posts, heading: str, indent: str = "  ") -> str:
