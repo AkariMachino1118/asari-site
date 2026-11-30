@@ -341,7 +341,7 @@ def r18_index(chars) -> str:
       <a class="pickup-link" href="pickup/"><span class="c-name">ランダムピックアップ</span><span class="c-note">pixivのイラストを1枚ずつ表示。タップで作品ページへ</span></a>
 {body}
     </section>
-{x_embed_block(x_posts("r18"), "Xの最近のポスト", indent="    ")}  </main>
+{x_embed_block(x_posts(), "Xの最近のポスト", indent="    ")}  </main>
 
   <footer class="site-footer">
     <div class="wrap"><p><a class="adult-link" href="../">全年齢のトップへ戻る</a></p><p>&copy; あさりちゃんの部屋</p></div>
@@ -530,22 +530,27 @@ def r18_pickup_page() -> str:
 
 # ======================================================================
 # Xのポスト埋め込み（data/x_posts.json）
-#   top → index.html の <!-- X_POSTS:START --> 〜 <!-- X_POSTS:END --> の間に入れる
-#   r18 → r18/index.html のキャラ一覧の下
+#   top と r18 をまとめて新しい順に並べ、先頭から top_limit 件を
+#   index.html の <!-- X_POSTS:START --> 〜 <!-- X_POSTS:END --> の間と
+#   r18/index.html のキャラ一覧の下の両方に入れる（どちらも同じポストが出る）
 # ======================================================================
 import re as _re
 
 X_DATA = ROOT / "data" / "x_posts.json"
 
 
-def x_posts(kind: str):
+def _x_status_id(p) -> int:
+    m = _re.search(r"/status/(\d+)", p["url"])
+    return int(m.group(1)) if m else 0
+
+
+def x_posts():
     if not X_DATA.exists():
         return []
     data = json.loads(X_DATA.read_text(encoding="utf-8"))
-    posts = [p for p in data.get(kind, []) if p.get("url")]
-    if kind == "top":
-        posts = posts[: int(data.get("top_limit", 5))]  # トップは最新の数件だけ
-    return posts
+    posts = [p for kind in ("top", "r18") for p in data.get(kind, []) if p.get("url")]
+    posts.sort(key=_x_status_id, reverse=True)  # ポストIDは投稿順に大きくなる
+    return posts[: int(data.get("top_limit", 5))]  # 最新の数件だけ
 
 
 def x_embed_block(posts, heading: str, indent: str = "  ") -> str:
@@ -580,7 +585,7 @@ def x_embed_block(posts, heading: str, indent: str = "  ") -> str:
 def inject_top_x_posts():
     idx = ROOT / "index.html"
     html_s = idx.read_text(encoding="utf-8")
-    block = x_embed_block(x_posts("top"), "Xの最近のポスト")
+    block = x_embed_block(x_posts(), "Xの最近のポスト")
     new = _re.sub(r"<!-- X_POSTS:START -->.*?<!-- X_POSTS:END -->",
                   lambda m: "<!-- X_POSTS:START -->\n" + block + "  <!-- X_POSTS:END -->",
                   html_s, flags=_re.S)
@@ -606,7 +611,7 @@ def main():
     print("built r18/index.html と r18/chara/*/index.html")
 
     inject_top_x_posts()
-    print(f"index.html: Xのポスト {len(x_posts('top'))}件")
+    print(f"index.html: Xのポスト {len(x_posts())}件")
 
     out = ROOT / "r18" / "pickup" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
