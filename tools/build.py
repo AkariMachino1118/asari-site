@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "characters.json"
-CSS_VERSION = "12"  # style.css を変えたら上げる
+CSS_VERSION = "13"  # style.css を変えたら上げる
 # pixiv の「タイトル・キャプション」検索。作品タイトルにキャラ名（スペースなし）が入っている前提
 PIXIV_SEARCH = "https://www.pixiv.net/tags/{q}/artworks?s_mode=s_tc"
 IMG_EXT = {".webp", ".jpg", ".jpeg", ".png"}
@@ -341,7 +341,7 @@ def r18_index(chars) -> str:
       <a class="pickup-link" href="pickup/"><span class="c-name">ランダムピックアップ</span><span class="c-note">pixivのイラストを1枚ずつ表示。タップで作品ページへ</span></a>
 {body}
     </section>
-  </main>
+{x_embed_block(x_posts("r18"), "Xの最近のポスト", indent="    ")}  </main>
 
   <footer class="site-footer">
     <div class="wrap"><p><a class="adult-link" href="../">全年齢のトップへ戻る</a></p><p>&copy; あさりちゃんの部屋</p></div>
@@ -528,6 +528,63 @@ def r18_pickup_page() -> str:
 """
 
 
+# ======================================================================
+# Xのポスト埋め込み（data/x_posts.json）
+#   top → index.html の <!-- X_POSTS:START --> 〜 <!-- X_POSTS:END --> の間に入れる
+#   r18 → r18/index.html のキャラ一覧の下
+# ======================================================================
+import re as _re
+
+X_DATA = ROOT / "data" / "x_posts.json"
+
+
+def x_posts(kind: str):
+    if not X_DATA.exists():
+        return []
+    posts = json.loads(X_DATA.read_text(encoding="utf-8")).get(kind, [])
+    return [p for p in posts if p.get("url")]
+
+
+def x_embed_block(posts, heading: str, indent: str = "  ") -> str:
+    """Xの公式埋め込み（blockquote + widgets.js）。スクリプトが読めない環境ではリンクとして表示される"""
+    if not posts:
+        return ""
+    quotes = "\n".join(
+        f'{indent}    <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none">'
+        f'<p>{e(p.get("text") or "Xでポストを見る")}</p>'
+        f'<a href="{e(p["url"].replace("https://x.com/", "https://twitter.com/"))}">{e(p.get("date") or "Xで見る")}</a></blockquote>'
+        for p in posts)
+    return f"""{indent}<section id="x-posts" class="wrap x-posts">
+{indent}  <h2 class="feature-title">{e(heading)}</h2>
+{indent}  <div class="x-posts-list">
+{quotes}
+{indent}  </div>
+{indent}  <p class="x-posts-more"><a href="https://x.com/aiASarichan" target="_blank" rel="noopener">Xでもっと見る（@aiASarichan）</a></p>
+{indent}<script>
+{indent}  // ダークモードなら埋め込みも暗い表示にしてから、Xの埋め込みスクリプトを読み込む
+{indent}  (function () {{
+{indent}    if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
+{indent}      document.querySelectorAll(".twitter-tweet").forEach(function (q) {{ q.setAttribute("data-theme", "dark"); }});
+{indent}    var s = document.createElement("script");
+{indent}    s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8";
+{indent}    document.body.appendChild(s);
+{indent}  }})();
+{indent}</script>
+{indent}</section>
+"""
+
+
+def inject_top_x_posts():
+    idx = ROOT / "index.html"
+    html_s = idx.read_text(encoding="utf-8")
+    block = x_embed_block(x_posts("top"), "Xの最近のポスト")
+    new = _re.sub(r"<!-- X_POSTS:START -->.*?<!-- X_POSTS:END -->",
+                  lambda m: "<!-- X_POSTS:START -->\n" + block + "  <!-- X_POSTS:END -->",
+                  html_s, flags=_re.S)
+    if new != html_s:
+        idx.write_text(new, encoding="utf-8")
+
+
 def main():
     chars = json.loads(DATA.read_text(encoding="utf-8"))["characters"]
     for i, c in enumerate(chars):
@@ -544,6 +601,9 @@ def main():
 
     (ROOT / "r18" / "index.html").write_text(r18_index(chars), encoding="utf-8")
     print("built r18/index.html と r18/chara/*/index.html")
+
+    inject_top_x_posts()
+    print(f"index.html: Xのポスト {len(x_posts('top'))}件")
 
     out = ROOT / "r18" / "pickup" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)

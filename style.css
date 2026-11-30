@@ -295,3 +295,14 @@ html:not(.gate-locked) #age-gate { display: none; }
 .pickup-link .c-name { font-family: var(--display); font-feature-settings: "palt"; font-size: 1.1rem; }
 .pickup-link:hover { background: var(--ink); color: var(--paper); }
 .pickup-link:hover .c-note { color: inherit; }
+
+/* ===== Xのポスト埋め込み ===== */
+.x-posts-list { display: grid; gap: 4px; max-width: 550px; margin-top: 12px; }
+.x-posts-list .twitter-tweet { margin: 8px 0 !important; }
+/* 埋め込みが読み込めないときの表示 */
+blockquote.twitter-tweet {
+  margin: 0; padding: 12px 16px; border-left: 3px solid var(--ink); background: var(--card, transparent);
+  font-size: .88rem;
+}
+blockquote.twitter-tweet p { margin: 0 0 6px; }
+.x-posts-more { margin-top: 12px; font-size: .85rem; font-weight: 700; }
