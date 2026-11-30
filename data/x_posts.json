@@ -1,6 +1,938 @@
 {
   "_説明": "サイトに埋め込むXのポスト。url にポストのURL（https://x.com/aiASarichan/status/数字）を入れる。新しい順に並べて書く（上から表示）。top は全年齢のトップページ（全年齢のポストだけ。先頭から top_limit 件だけ表示）、r18 は成人向けのキャラ一覧ページ。編集して push すると自動で反映される。",
   "top_limit": 5,
-  "top": [],
-  "r18": []
+  "top": [
+    {
+      "url": "https://x.com/aiASarichan/status/2127023061652344838",
+      "text": "夏グラビア-1",
+      "date": "2026年11月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2126912172395810976",
+      "text": "髪を結ぶ、洗濯物を干す、お風呂を磨く、高い棚に手を伸ばす。",
+      "date": "2026年11月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2123245597922926714",
+      "text": "キョンシーな真城美羽",
+      "date": "2026年11月19日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2121313922724827359",
+      "text": "続きはpixivで！🔞",
+      "date": "2026年11月14日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2120120254236099064",
+      "text": "綾瀬奈津-20",
+      "date": "2026年11月10日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2119796538029580327",
+      "text": "続きと全部見せはpixivで🔞（プロフのリンクから）",
+      "date": "2026年11月9日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2089340266557894890",
+      "text": "#セイラ・マス #メイド #pixiv",
+      "date": "2026年8月17日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2088283296107246067",
+      "text": "近所の人妻お姉さん",
+      "date": "2026年8月15日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2079299317781987413",
+      "text": "見えてる三浦ひとみせんせい",
+      "date": "2026年7月21日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2074855556955943092",
+      "text": "誘ってる親戚のお姉ちゃん",
+      "date": "2026年7月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2074128035549511890",
+      "text": "夏祭りな真城美羽",
+      "date": "2026年7月6日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2071036997012234589",
+      "text": "汗だくな綾瀬奈津",
+      "date": "2026年6月28日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2069096125160903099",
+      "text": "葉月千尋-11",
+      "date": "2026年6月23日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2068745766173335948",
+      "text": "如月沙夜-12",
+      "date": "2026年6月22日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2067595980388868127",
+      "text": "#ハルカ #乗せ乳 #pokemon",
+      "date": "2026年6月18日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2066498078979575878",
+      "text": "水嶋ケイ",
+      "date": "2026年6月15日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2065064976302395547",
+      "text": "相沢志乃-24",
+      "date": "2026年6月11日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2064435841628545120",
+      "text": "#ナツメ #パンチラ #pixiv",
+      "date": "2026年6月10日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2064028159146877178",
+      "text": "SFW 保健室の三浦ひとみ",
+      "date": "2026年6月9日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2063973621866053999",
+      "text": "アメリカンビキニなお姉さん",
+      "date": "2026年6月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2062470421811974402",
+      "text": "爆乳チャイナお姉さん-2",
+      "date": "2026年6月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2061992262553444496",
+      "text": "#ファ・ユイリィ #スク水 #pixiv",
+      "date": "2026年6月3日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2061458950072250864",
+      "text": "お着替え中な保健室の先生-2",
+      "date": "2026年6月1日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2061151627755860018",
+      "text": "近所の人妻",
+      "date": "2026年6月1日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2060748036431905277",
+      "text": "水嶋ケイ-11",
+      "date": "2026年5月31日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2060603025266524293",
+      "text": "sfw 誘ってる？親戚のお姉ちゃん",
+      "date": "2026年5月30日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2060567760690913352",
+      "text": "豹柄な真城美羽",
+      "date": "2026年5月30日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2059305779736576051",
+      "text": "SFW 銀髪メイドお姉さん-2",
+      "date": "2026年5月27日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2059282714520604808",
+      "text": "如月沙夜-11",
+      "date": "2026年5月26日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2004538148693721428",
+      "text": "捕虜キャラ・スーンすこ",
+      "date": "2025年12月26日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2003962669666390108",
+      "text": "令和になってもまだルー・ルカ可愛かった🫠 NSW",
+      "date": "2025年12月25日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2003411363679600680",
+      "text": "ZZのハマーン様って22歳なんだって NSW",
+      "date": "2025年12月23日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2002201029627293847",
+      "text": "Zといえばファ・ユイリィだよね",
+      "date": "2025年12月20日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/2001977215924457703",
+      "text": "ハサウェイ楽しみすぎて1stから見直し勢です セイラさんって",
+      "date": "2025年12月19日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1973980028766728432",
+      "text": "#AIart #pixiv",
+      "date": "2025年10月3日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1972785313388077336",
+      "text": "#AIart #pixiv",
+      "date": "2025年9月30日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1972663774441341324",
+      "text": "#AIart",
+      "date": "2025年9月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1972643852856205510",
+      "text": "真城美羽⑪",
+      "date": "2025年9月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1972246333068296665",
+      "text": "#AIart #pixiv",
+      "date": "2025年9月28日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1972201622899249435",
+      "text": "水嶋ケイ④",
+      "date": "2025年9月28日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1972199274957209854",
+      "text": "#AIart #pixiv",
+      "date": "2025年9月28日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1972178538779574501",
+      "text": "#AIart #pixiv",
+      "date": "2025年9月28日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1972081792380555711",
+      "text": "如月沙夜③",
+      "date": "2025年9月28日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1956518738418938353",
+      "text": "#AIart",
+      "date": "2025年8月16日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1955952780621045974",
+      "text": "#AIart",
+      "date": "2025年8月14日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1952924100482957762",
+      "text": "#AIart",
+      "date": "2025年8月6日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1951459742854820134",
+      "text": "#AIart",
+      "date": "2025年8月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1951270321861902515",
+      "text": "記念",
+      "date": "2025年8月1日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1951264458300596478",
+      "text": "すき？",
+      "date": "2025年8月1日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1950695878270087250",
+      "text": "#AIart",
+      "date": "2025年7月31日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1950337814538670326",
+      "text": "#AIart",
+      "date": "2025年7月30日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1950028572875243956",
+      "text": "#AIart",
+      "date": "2025年7月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1949957134902517771",
+      "text": "おはよ!",
+      "date": "2025年7月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1948689939505578001",
+      "text": "#AIart",
+      "date": "2025年7月25日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1947967758060171484",
+      "text": "たまるか",
+      "date": "2025年7月23日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1947173230319665412",
+      "text": "#AIart",
+      "date": "2025年7月21日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1946163519348523196",
+      "text": "むむむ…",
+      "date": "2025年7月18日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1945842338972254473",
+      "text": "待った？",
+      "date": "2025年7月17日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1945809180721570230",
+      "text": "#AIart",
+      "date": "2025年7月17日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1945773852195455118",
+      "text": "ぱすてる",
+      "date": "2025年7月17日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1945681925236199554",
+      "text": "元気だせよ",
+      "date": "2025年7月17日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1945318284683043305",
+      "text": "今日は涼しめ？",
+      "date": "2025年7月16日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1945246999793520770",
+      "text": "おはなつ",
+      "date": "2025年7月16日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1945018922379718721",
+      "text": "はいはーい",
+      "date": "2025年7月15日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1944893568222683204",
+      "text": "おはようございます",
+      "date": "2025年7月15日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1944722377419419822",
+      "text": "みんとぐりーん",
+      "date": "2025年7月14日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1944716886777958862",
+      "text": "おつかれ夏",
+      "date": "2025年7月14日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1944340404377153989",
+      "text": "お邪魔します！",
+      "date": "2025年7月13日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1944240494420406634",
+      "text": "#AIart",
+      "date": "2025年7月13日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1944003080410001416",
+      "text": "横ワキありがとう",
+      "date": "2025年7月12日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943950040026034475",
+      "text": "ちょっぴり80s風？",
+      "date": "2025年7月12日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943871711482433968",
+      "text": "モデルリニューアルしてみました2",
+      "date": "2025年7月12日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943863687191863420",
+      "text": "モデルリニューアルしてみました",
+      "date": "2025年7月12日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943679911639822562",
+      "text": "夜ふかしはだめですよ",
+      "date": "2025年7月11日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943628028464025719",
+      "text": "もっと？",
+      "date": "2025年7月11日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943613006027673886",
+      "text": "1週間おつかれぱい",
+      "date": "2025年7月11日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943598113689907586",
+      "text": "しばる?",
+      "date": "2025年7月11日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943563633470116248",
+      "text": "フライデー…あっついし",
+      "date": "2025年7月11日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943527596186329245",
+      "text": "おせんし",
+      "date": "2025年7月11日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943444798012309993",
+      "text": "さいばー",
+      "date": "2025年7月11日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943304532550664383",
+      "text": "セーフ？",
+      "date": "2025年7月10日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943281814380122171",
+      "text": "わきわき",
+      "date": "2025年7月10日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943259611542491512",
+      "text": "#Aiart️",
+      "date": "2025年7月10日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943184059045163343",
+      "text": "#AIart",
+      "date": "2025年7月10日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943073726607605785",
+      "text": "おっとっと",
+      "date": "2025年7月10日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1943068133063094630",
+      "text": "やあ",
+      "date": "2025年7月10日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942933002511925579",
+      "text": "夜は透けても大丈夫",
+      "date": "2025年7月9日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942926340925063334",
+      "text": "素敵なタグだね",
+      "date": "2025年7月9日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942899241724060072",
+      "text": "おつかれサマー",
+      "date": "2025年7月9日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942788710904320012",
+      "text": "サイバー始めました",
+      "date": "2025年7月9日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942774433032331308",
+      "text": "午後もがんばろー",
+      "date": "2025年7月9日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942741213205127632",
+      "text": "#これを見た人はチャイナドレスをTLに放流して下さい #AIart",
+      "date": "2025年7月9日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942718504089837571",
+      "text": "いや〜あっついあっつい",
+      "date": "2025年7月9日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942696239965073785",
+      "text": "朝だよん",
+      "date": "2025年7月9日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942580707966214302",
+      "text": "#AIart #バニーガール",
+      "date": "2025年7月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942578859859402950",
+      "text": "...これで満足？",
+      "date": "2025年7月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942555719821320269",
+      "text": "やりすぎだよね",
+      "date": "2025年7月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942529186650022114",
+      "text": "やるじゃん",
+      "date": "2025年7月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942521712253501467",
+      "text": "だいじょうぶだいじょうぶ！",
+      "date": "2025年7月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942428634112823440",
+      "text": "おひるですよ",
+      "date": "2025年7月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942410905381487028",
+      "text": "がんばれがんばれっ",
+      "date": "2025年7月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942352683563692280",
+      "text": "おはよー…",
+      "date": "2025年7月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942234427939262772",
+      "text": "気は済んだ？",
+      "date": "2025年7月7日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942200312888177067",
+      "text": "やりすぎてる？",
+      "date": "2025年7月7日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942198485593534480",
+      "text": "ちょっといいかな？",
+      "date": "2025年7月7日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942163594822693199",
+      "text": "さてさて",
+      "date": "2025年7月7日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942152882461274525",
+      "text": "よくできました",
+      "date": "2025年7月7日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1942003142285287859",
+      "text": "朝ですよっ",
+      "date": "2025年7月7日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941848241525707184",
+      "text": "ダメじゃないですかぁ",
+      "date": "2025年7月6日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941819858045595814",
+      "text": "どーよ",
+      "date": "2025年7月6日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941747305444753729",
+      "text": "時間ですよ",
+      "date": "2025年7月6日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941672138987143182",
+      "text": "にゃん",
+      "date": "2025年7月6日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941621324302123159",
+      "text": "サンデーいっとく？",
+      "date": "2025年7月6日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941610085752700984",
+      "text": "ぐっもーにん",
+      "date": "2025年7月6日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941473357435896317",
+      "text": "こうなってるんよ",
+      "date": "2025年7月5日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941452301824295113",
+      "text": "せっかくなんだから乗っかっとけば？",
+      "date": "2025年7月5日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941432511802102139",
+      "text": "なにさせんのよ",
+      "date": "2025年7月5日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941412549641343480",
+      "text": "いっとく？",
+      "date": "2025年7月5日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941277395740393665",
+      "text": "おはようございます",
+      "date": "2025年7月5日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941263109999690149",
+      "text": "お試しです2",
+      "date": "2025年7月5日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941154591770583425",
+      "text": "おためしです",
+      "date": "2025年7月5日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941145822596571408",
+      "text": "もっと見せてよ",
+      "date": "2025年7月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941121018787193091",
+      "text": "いいの？",
+      "date": "2025年7月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941106920745836856",
+      "text": "pom pom",
+      "date": "2025年7月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941010610378137733",
+      "text": "おまちどお",
+      "date": "2025年7月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1941003441146679470",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年7月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940972584717504705",
+      "text": "はっきりしなよ",
+      "date": "2025年7月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940918981201707238",
+      "text": "もーもーだよ",
+      "date": "2025年7月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940816140667900215",
+      "text": "やってるかーい",
+      "date": "2025年7月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940772128112132119",
+      "text": "そーゆうことなら",
+      "date": "2025年7月3日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940727885649924334",
+      "text": "見せないよん",
+      "date": "2025年7月3日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940718607144833357",
+      "text": "なんだって？",
+      "date": "2025年7月3日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940638681641243020",
+      "text": "こんちわ",
+      "date": "2025年7月3日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940549701088272665",
+      "text": "だいじょうぶー？",
+      "date": "2025年7月3日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940390060094062997",
+      "text": "特になし...",
+      "date": "2025年7月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940380151814267334",
+      "text": "盛り上がってるかな？",
+      "date": "2025年7月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940346740915527848",
+      "text": "...おーい",
+      "date": "2025年7月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940305302693585101",
+      "text": "あっついねえ",
+      "date": "2025年7月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940249318721823231",
+      "text": "さてとっ...",
+      "date": "2025年7月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940208802030030874",
+      "text": "今日もやってみよー",
+      "date": "2025年7月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940189172410826780",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年7月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940070416917401731",
+      "text": "深夜はお蔵画像を放出",
+      "date": "2025年7月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940033380248428801",
+      "text": "なんちゃって",
+      "date": "2025年7月1日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940023157525778775",
+      "text": "こんばんわん☆",
+      "date": "2025年7月1日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1940017498180788507",
+      "text": "みてみて",
+      "date": "2025年7月1日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1939663712677445657",
+      "text": "失礼しまーす...",
+      "date": "2025年6月30日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1938192383910584604",
+      "text": "モデル新しくなったよ2",
+      "date": "2025年6月26日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1938068774869201402",
+      "text": "モデル新しくなったよ",
+      "date": "2025年6月26日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1931693022162591800",
+      "text": "こーいうの？",
+      "date": "2025年6月8日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1930957851322892666",
+      "text": "このあとどーするの...？",
+      "date": "2025年6月6日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1930627922219634717",
+      "text": "ジークアクス面白いですね コモリ少尉のジト目、好きです",
+      "date": "2025年6月5日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1930142472094568656",
+      "text": "もーひといきだよ",
+      "date": "2025年6月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1930037028017844269",
+      "text": "うん...そうだね...",
+      "date": "2025年6月4日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1929491758326685809",
+      "text": "どーしたの？",
+      "date": "2025年6月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1929372901888684165",
+      "text": "ーちょっ、ちょっと...！",
+      "date": "2025年6月2日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1928643815830601796",
+      "text": "ねぇ、聞いてる…？",
+      "date": "2025年5月31日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1928445869180821942",
+      "text": "……すごい見るじゃん。",
+      "date": "2025年5月30日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1928377090413568367",
+      "text": "今日は金曜日、もちろん行くわよね…？",
+      "date": "2025年5月30日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1928235514613690385",
+      "text": "今日はなにしよ？",
+      "date": "2025年5月30日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1928075698578809333",
+      "text": "フラペと違って甘くはないか……。",
+      "date": "2025年5月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1928060394238583190",
+      "text": "ねえ、次はどの曲いく？",
+      "date": "2025年5月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1928019231926538626",
+      "text": "……見すぎだよ。",
+      "date": "2025年5月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1927922858354737159",
+      "text": "……ふぅ、やっぱりこの時間がいちばん好きかも。",
+      "date": "2025年5月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1927896422415745223",
+      "text": "...さあ、始めましょうか。",
+      "date": "2025年5月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1927743224908530034",
+      "text": "この床に――決定的な“何か”がある気がするんだよね",
+      "date": "2025年5月29日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1927701777358655611",
+      "text": "ふふっ…そんな視線で見ないでよ、",
+      "date": "2025年5月28日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1927672527264084037",
+      "text": "…まだ、終わらせたくないの。",
+      "date": "2025年5月28日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1927351299604922738",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月27日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1927341096633348490",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月27日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1927323061109297198",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月27日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1927041117222015447",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月27日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1926652634213065073",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月25日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1926632944300409144",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月25日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1926620734312329675",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月25日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1926611100050595994",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月25日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1926428819482624419",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月25日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1926298659932545224",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月25日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1926288664243356034",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月24日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1924621225416131012",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月20日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1924109366854094942",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月18日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1923417233365127472",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月17日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1923036835292258412",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月16日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1922627910919172258",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月14日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1922619046295384499",
+      "text": "#AIイラスト #AIart #AIArtworks18",
+      "date": "2025年5月14日"
+    }
+  ],
+  "r18": [
+    {
+      "url": "https://x.com/aiASarichan/status/2000921618248515720",
+      "text": "pixivもよろしくね",
+      "date": "2025年12月16日"
+    },
+    {
+      "url": "https://x.com/aiASarichan/status/1925526652681167319",
+      "text": "#AIイラスト #AIart #AIArtworks",
+      "date": "2025年5月22日"
+    }
+  ]
 }
