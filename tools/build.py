@@ -14,12 +14,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "characters.json"
-CSS_VERSION = "14"  # style.css を変えたら上げる
+CSS_VERSION = "15"  # style.css を変えたら上げる
 # pixiv の「タイトル・キャプション」検索。作品タイトルにキャラ名（スペースなし）が入っている前提
 PIXIV_SEARCH = "https://www.pixiv.net/tags/{q}/artworks?s_mode=s_tc"
 IMG_EXT = {".webp", ".jpg", ".jpeg", ".png"}
 
 FONTS = "https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap"
+
+
+def tachie(c, base: str = "") -> str:
+    """全年齢の立ち絵 img/<id>.webp。img_v があれば ?v= を付けて古い画像が残らないようにする"""
+    v = f"?v={c['img_v']}" if c.get("img_v") else ""
+    return f"{base}img/{c['id']}.webp{v}"
 
 
 def e(s: str) -> str:
@@ -176,14 +182,14 @@ def page(c, prev_c, next_c) -> str:
 <header class="site-header">
   <div class="wrap">
     <p class="site-title"><a href="../../">あさりちゃんの部屋</a></p>
-    <nav class="site-nav"><a href="../../#chara">キャラクター大図鑑</a></nav>
+    <nav class="site-nav"><a href="../">キャラクター一覧</a></nav>
   </div>
 </header>
 
 <main class="wrap chara-page">
 
   <section class="chara-hero">
-    <img class="chara-main" src="../../img/{cid}.webp" alt="{e(c["name"])}の立ち絵">
+    <img class="chara-main" src="{tachie(c, "../../")}" alt="{e(c["name"])}の立ち絵">
     <div class="chara-info">
       <p class="kana">{e(c["kana"])}</p>
       <h1 class="name">{e(c["name"])}</h1>
@@ -310,20 +316,123 @@ def r18_head(title: str, css: str) -> str:
 """
 
 
+# ======================================================================
+# キャラクター図鑑：トップは「ランダムで1人」、全員は一覧ページ（chara/ と r18/chara/）
+# ======================================================================
+
+def chara_card(c, img: str, href: str, more: str, desc: str, indent: str = "    ", fallback: str = "") -> str:
+    onerr = f' onerror="this.onerror=null;this.src=\'{fallback}\'"' if fallback else ""
+    i = indent
+    return f"""{i}<article class="profile" id="{c['id']}">
+{i}  <img src="{img}"{onerr} alt="{e(c['name'])}の立ち絵" loading="lazy">
+{i}  <div class="profile-text">
+{i}    <h3 class="name"><a href="{href}">{e(c['name'])}</a></h3>
+{i}    <p class="roman">{e(c['roman'])}</p>
+{i}    <p class="catch">{e(c['catch'])}</p>
+{i}    <p class="desc">{e(desc)}</p>
+{i}    <a class="more" href="{href}">{e(more)}</a>
+{i}  </div>
+{i}</article>"""
+
+
+def featured_block(chars, img_of, fallback_of, href_of, desc_of, more: str,
+                   list_href: str, list_note: str, indent: str = "    ") -> str:
+    """ランダムで1人だけ表示する。JSが無い環境では先頭のキャラがそのまま出る"""
+    first = chars[0]
+    card = chara_card(first, img_of(first), href_of(first), more, desc_of(first),
+                      indent, fallback_of(first)).replace('class="profile"', 'class="profile featured"', 1) \
+        .replace(f'id="{first["id"]}"', 'id="featured-chara"', 1)
+    data = json.dumps([{"name": c["name"], "roman": c["roman"], "catch": c["catch"], "desc": desc_of(c),
+                        "img": img_of(c), "fb": fallback_of(c), "href": href_of(c)} for c in chars],
+                      ensure_ascii=False).replace("</", "<\\/")
+    i = indent
+    return f"""{card}
+{i}<script>
+{i}  // 表示のたびにランダムで1人を選ぶ
+{i}  (function () {{
+{i}    var list = {data};
+{i}    var c = list[Math.floor(Math.random() * list.length)];
+{i}    var a = document.getElementById("featured-chara"); if (!a) return;
+{i}    var img = a.querySelector("img");
+{i}    img.onerror = c.fb ? function () {{ img.onerror = null; img.src = c.fb; }} : null;
+{i}    img.src = c.img; img.alt = c.name + "の立ち絵";
+{i}    a.querySelectorAll("a").forEach(function (x) {{ x.href = c.href; }});
+{i}    a.querySelector(".name a").textContent = c.name;
+{i}    a.querySelector(".roman").textContent = c.roman;
+{i}    a.querySelector(".catch").textContent = c.catch;
+{i}    a.querySelector(".desc").textContent = c.desc;
+{i}  }})();
+{i}</script>
+{i}<a class="pickup-link chara-list-link" href="{list_href}"><span class="c-name">キャラクター一覧を見る</span><span class="c-note">{e(list_note)}</span></a>"""
+
+
+def top_chara_block(chars) -> str:
+    return featured_block(
+        chars,
+        img_of=lambda c: tachie(c),
+        fallback_of=lambda c: "",
+        href_of=lambda c: f"chara/{c['id']}/",
+        desc_of=lambda c: c["desc"],
+        more="プロフィールとギャラリーを見る",
+        list_href="chara/", list_note=f"全{len(chars)}人のプロフィール")
+
+
+def chara_list_page(chars) -> str:
+    cards = "\n".join(chara_card(c, tachie(c, "../"), f"{c['id']}/",
+                                 "プロフィールとギャラリーを見る", c["desc"]) for c in chars)
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- このファイルは tools/build.py が自動で作っています。直接編集せず data/characters.json を直してください -->
+<title>キャラクター一覧 | あさりちゃんの部屋</title>
+<meta name="description" content="あさりちゃんの部屋のオリジナルキャラクター{len(chars)}人のプロフィール">
+<link rel="canonical" href="https://aiasar.com/chara/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="../style.css?v={CSS_VERSION}">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="site-title"><a href="../">あさりちゃんの部屋</a></p>
+    <nav class="site-nav"><a href="../">トップへ</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="chara">
+    <h2 class="feature-title">キャラクター一覧</h2>
+    <p class="feature-lead">全{len(chars)}人。名前を押すとプロフィールとギャラリーが見られます。</p>
+{cards}
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../">トップへ戻る</a></p><p>&copy; あさりちゃんの部屋</p></div>
+</footer>
+
+</body>
+</html>
+"""
+
+
+def _r18_img(c, base: str) -> str:
+    return f"{base}img/top/{c['id']}.webp"
+
+
 def r18_index(chars) -> str:
-    items = []
-    for c in chars:
-        items.append(f"""    <article class="profile">
-      <img src="img/top/{c['id']}.webp" onerror="this.onerror=null;this.src='../img/{c['id']}.webp'" alt="{e(c['name'])}の立ち絵" loading="lazy">
-      <div class="profile-text">
-        <h3 class="name"><a href="chara/{c['id']}/">{e(c['name'])}</a></h3>
-        <p class="roman">{e(c['roman'])}</p>
-        <p class="catch">{e(c['catch'])}</p>
-        <p class="desc">{e(c.get('r18_desc') or c['desc'])}</p>
-        <a class="more" href="chara/{c['id']}/">成人向けサンプルを見る</a>
-      </div>
-    </article>""")
-    body = "\n".join(items)
+    block = featured_block(
+        chars,
+        img_of=lambda c: _r18_img(c, ""),
+        fallback_of=lambda c: tachie(c, "../"),
+        href_of=lambda c: f"chara/{c['id']}/",
+        desc_of=lambda c: c.get("r18_desc") or c["desc"],
+        more="成人向けサンプルを見る",
+        list_href="chara/", list_note=f"全{len(chars)}人の成人向けサンプル")
     return r18_head("成人向けコンテンツ | あさりちゃんの部屋", "../") + GATE_BODY.format(top="../") + f"""
 
 <div id="site">
@@ -337,9 +446,9 @@ def r18_index(chars) -> str:
   <main class="wrap">
     <section id="chara">
       <h2 class="feature-title">キャラクター大図鑑 R-18</h2>
-      <p class="feature-lead">各キャラクターの成人向けサンプルを載せています。</p>
+      <p class="feature-lead">表示のたびに、ランダムで1人を紹介しています。</p>
+{block}
       <a class="pickup-link" href="pickup/"><span class="c-name">ランダムピックアップ</span><span class="c-note">pixivのイラストを1枚ずつ表示。タップで作品ページへ</span></a>
-{body}
     </section>
 {x_embed_block(x_posts(), "Xの最近のポスト", indent="    ")}  </main>
 
@@ -352,6 +461,49 @@ def r18_index(chars) -> str:
 </body>
 </html>
 """
+
+
+def r18_list_page(chars) -> str:
+    cards = "\n".join(chara_card(c, _r18_img(c, "../"), f"{c['id']}/", "成人向けサンプルを見る",
+                                 c.get("r18_desc") or c["desc"], indent="    ",
+                                 fallback=tachie(c, "../../")) for c in chars)
+    return r18_head("キャラクター一覧（R-18） | あさりちゃんの部屋", "../../") + GATE_BODY.format(top="../../") + f"""
+
+<div id="site">
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-title"><a href="../">あさりちゃんの部屋 <span class="r18-mark">R-18</span></a></p>
+      <nav class="site-nav"><a href="../">R-18のトップへ</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="chara">
+      <h2 class="feature-title">キャラクター一覧 R-18</h2>
+      <p class="feature-lead">全{len(chars)}人。名前を押すと成人向けサンプルが見られます。</p>
+{cards}
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p><a class="adult-link" href="../">R-18のトップへ</a> ／ <a class="adult-link" href="../../">全年齢のトップへ</a></p><p>&copy; あさりちゃんの部屋</p></div>
+  </footer>
+</div>
+
+{GATE_SCRIPT}
+</body>
+</html>
+"""
+
+
+def inject_top_chara(chars):
+    idx = ROOT / "index.html"
+    s = idx.read_text(encoding="utf-8")
+    new = _re.sub(r"<!-- CHARA:START -->.*?<!-- CHARA:END -->",
+                  lambda m: "<!-- CHARA:START -->\n" + top_chara_block(chars) + "\n    <!-- CHARA:END -->",
+                  s, flags=_re.S)
+    if new != s:
+        idx.write_text(new, encoding="utf-8")
 
 
 def r18_page(c, prev_c, next_c) -> str:
@@ -374,13 +526,13 @@ def r18_page(c, prev_c, next_c) -> str:
   <header class="site-header">
     <div class="wrap">
       <p class="site-title"><a href="../../">あさりちゃんの部屋 <span class="r18-mark">R-18</span></a></p>
-      <nav class="site-nav"><a href="../../">キャラクター一覧</a></nav>
+      <nav class="site-nav"><a href="../">キャラクター一覧</a></nav>
     </div>
   </header>
 
   <main class="wrap chara-page">
     <section class="chara-hero">
-      <img class="chara-main" src="../../img/top/{cid}.webp" onerror="this.onerror=null;this.src='../../../img/{cid}.webp'" alt="{e(c["name"])}の立ち絵">
+      <img class="chara-main" src="../../img/top/{cid}.webp" onerror="this.onerror=null;this.src='{tachie(c, "../../../")}'" alt="{e(c["name"])}の立ち絵">
       <div class="chara-info">
         <p class="kana">{e(c["kana"])}</p>
         <h1 class="name">{e(c["name"])}</h1>
@@ -554,31 +706,43 @@ def x_posts():
 
 
 def x_embed_block(posts, heading: str, indent: str = "  ") -> str:
-    """Xの公式埋め込み（blockquote + widgets.js）。スクリプトが読めない環境ではリンクとして表示される"""
-    if not posts:
-        return ""
+    """Xのタイムライン埋め込み（ページを開くたびにXが最新のポストを出すので、手で更新しなくてよい）。
+    埋め込みが表示されない環境（Xの不調・ブロッカーなど）では、data/x_posts.json の最新数件を代わりに出す"""
     quotes = "\n".join(
-        f'{indent}    <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none">'
+        f'{indent}      <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none">'
         f'<p>{e(p.get("text") or "Xでポストを見る")}</p>'
         f'<a href="{e(p["url"].replace("https://x.com/", "https://twitter.com/"))}">{e(p.get("date") or "Xで見る")}</a></blockquote>'
         for p in posts)
-    return f"""{indent}<section id="x-posts" class="wrap x-posts">
-{indent}  <h2 class="feature-title">{e(heading)}</h2>
-{indent}  <div class="x-posts-list">
+    i = indent
+    return f"""{i}<section id="x-posts" class="wrap x-posts">
+{i}  <h2 class="feature-title">{e(heading)}</h2>
+{i}  <div class="x-timeline">
+{i}    <a class="twitter-timeline" data-lang="ja" data-dnt="true" data-height="900" data-chrome="noheader nofooter" href="https://twitter.com/aiASarichan">@aiASarichan のポスト</a>
+{i}  </div>
+{i}  <div class="x-posts-list" hidden>
 {quotes}
-{indent}  </div>
-{indent}  <p class="x-posts-more"><a href="https://x.com/aiASarichan" target="_blank" rel="noopener">Xでもっと見る（@aiASarichan）</a></p>
-{indent}<script>
-{indent}  // ダークモードなら埋め込みも暗い表示にしてから、Xの埋め込みスクリプトを読み込む
-{indent}  (function () {{
-{indent}    if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
-{indent}      document.querySelectorAll(".twitter-tweet").forEach(function (q) {{ q.setAttribute("data-theme", "dark"); }});
-{indent}    var s = document.createElement("script");
-{indent}    s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8";
-{indent}    document.body.appendChild(s);
-{indent}  }})();
-{indent}</script>
-{indent}</section>
+{i}  </div>
+{i}  <p class="x-posts-more"><a href="https://x.com/aiASarichan" target="_blank" rel="noopener">Xでもっと見る（@aiASarichan）</a></p>
+{i}<script>
+{i}  // ダークモードなら埋め込みも暗い表示に。タイムラインが8秒たっても出なければ、登録済みのポストに切り替える
+{i}  (function () {{
+{i}    var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+{i}    if (dark) document.querySelectorAll(".twitter-timeline, .twitter-tweet").forEach(function (q) {{ q.setAttribute("data-theme", "dark"); }});
+{i}    var s = document.createElement("script");
+{i}    s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8";
+{i}    document.body.appendChild(s);
+{i}    setTimeout(function () {{
+{i}      var box = document.querySelector(".x-timeline");
+{i}      var f = box && box.querySelector("iframe");
+{i}      if (f && f.offsetHeight > 200) return;
+{i}      var list = document.querySelector(".x-posts-list");
+{i}      if (!list || !list.children.length) return;
+{i}      box.hidden = true; list.hidden = false;
+{i}      if (window.twttr && twttr.widgets) twttr.widgets.load(list);
+{i}    }}, 8000);
+{i}  }})();
+{i}</script>
+{i}</section>
 """
 
 
@@ -756,6 +920,7 @@ def build_games():
 
 def main():
     chars = json.loads(DATA.read_text(encoding="utf-8"))["characters"]
+    chars = [c for c in chars if not c.get("hidden")]  # hidden: true は下書き。サイトに出さない
     for i, c in enumerate(chars):
         prev_c = chars[i - 1] if i > 0 else None
         next_c = chars[i + 1] if i + 1 < len(chars) else None
@@ -769,7 +934,10 @@ def main():
         r18_out.write_text(r18_page(c, prev_c, next_c), encoding="utf-8")
 
     (ROOT / "r18" / "index.html").write_text(r18_index(chars), encoding="utf-8")
-    print("built r18/index.html と r18/chara/*/index.html")
+    (ROOT / "r18" / "chara" / "index.html").write_text(r18_list_page(chars), encoding="utf-8")
+    (ROOT / "chara" / "index.html").write_text(chara_list_page(chars), encoding="utf-8")
+    inject_top_chara(chars)
+    print("built r18/index.html・r18/chara/index.html・chara/index.html と各キャラのページ")
 
     inject_top_x_posts()
     print(f"index.html: Xのポスト {len(x_posts())}件")

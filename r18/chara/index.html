@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja" class="gate-locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- このファイルは tools/build.py が自動で作っています。直接編集せず data/characters.json を直してください -->
+<title>キャラクター一覧（R-18） | あさりちゃんの部屋</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap">
+<link rel="stylesheet" href="../../style.css?v=15">
+<script>
+  // 前回「はい」を押していれば、描画前にロックを外す（ゲートが一瞬出るのを防ぐ）
+  (function () {
+    try {
+      var until = Number(localStorage.getItem("ageOkUntil") || 0);
+      if (until > Date.now()) document.documentElement.classList.remove("gate-locked");
+    } catch (e) { /* 保存できない環境では毎回確認 */ }
+  })();
+</script>
+</head>
+<body>
+<!-- ===== 年齢確認ゲート ===== -->
+<section id="age-gate" role="dialog" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <div class="gate-badge">R-18</div>
+    <h1 id="gate-title">年齢確認</h1>
+    <p>この先には、18歳未満の方の閲覧に適さない内容が含まれています。</p>
+    <p>あなたは18歳以上ですか？</p>
+    <p class="note">登場人物はすべて18歳以上です。</p>
+    <div class="gate-buttons">
+      <button id="gate-yes" type="button">はい（18歳以上）</button>
+      <a id="gate-no" href="../../">いいえ（トップに戻る）</a>
+    </div>
+    <label class="gate-remember">
+      <input type="checkbox" id="gate-remember" checked>
+      30日間この確認を表示しない
+    </label>
+    <noscript><p class="note">このページの閲覧にはJavaScriptを有効にしてください。</p></noscript>
+  </div>
+</section>
+
+<div id="site">
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-title"><a href="../">あさりちゃんの部屋 <span class="r18-mark">R-18</span></a></p>
+      <nav class="site-nav"><a href="../">R-18のトップへ</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="chara">
+      <h2 class="feature-title">キャラクター一覧 R-18</h2>
+      <p class="feature-lead">全13人。名前を押すと成人向けサンプルが見られます。</p>
+    <article class="profile" id="mashiro-miu">
+      <img src="../img/top/mashiro-miu.webp" onerror="this.onerror=null;this.src='../../img/mashiro-miu.webp'" alt="真城 美羽の立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="mashiro-miu/">真城 美羽</a></h3>
+        <p class="roman">Miu Mashiro</p>
+        <p class="catch">金髪ギャル</p>
+        <p class="desc">人懐っこさは距離感バグ級の金髪ギャル。気づけばすっかりペースを握られている。</p>
+        <a class="more" href="mashiro-miu/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="ayase-natsu">
+      <img src="../img/top/ayase-natsu.webp" onerror="this.onerror=null;this.src='../../img/ayase-natsu.webp'" alt="綾瀬 奈津の立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="ayase-natsu/">綾瀬 奈津</a></h3>
+        <p class="roman">Natsu Ayase</p>
+        <p class="catch">黒髪ボブの大人女子</p>
+        <p class="desc">清楚な黒髪ボブなのに、なぜかいつも風にスカートをさらわれる大人女子。</p>
+        <a class="more" href="ayase-natsu/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="aizawa-shino">
+      <img src="../img/top/aizawa-shino.webp" onerror="this.onerror=null;this.src='../../img/aizawa-shino.webp'" alt="相沢 志乃の立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="aizawa-shino/">相沢 志乃</a></h3>
+        <p class="roman">Shino Aizawa</p>
+        <p class="catch">無自覚系の無表情さん</p>
+        <p class="desc">本人はまったく無防備。湯上がりのタオル姿も、透けたシャツも、ぜんぶ無自覚。</p>
+        <a class="more" href="aizawa-shino/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="mizushima-kei">
+      <img src="../img/top/mizushima-kei.webp" onerror="this.onerror=null;this.src='../../img/mizushima-kei.webp'" alt="水嶋 ケイの立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="mizushima-kei/">水嶋 ケイ</a></h3>
+        <p class="roman">Kei Mizushima</p>
+        <p class="catch">グラビアアイドル</p>
+        <p class="desc">脱がずに魅せるのがプロの仕事。余裕の笑みとしぐさで、気づけば視線を奪われている。</p>
+        <a class="more" href="mizushima-kei/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="miura-hitomi">
+      <img src="../img/top/miura-hitomi.webp" onerror="this.onerror=null;this.src='../../img/miura-hitomi.webp?v=2'" alt="三浦 ひとみの立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="miura-hitomi/">三浦 ひとみ</a></h3>
+        <p class="roman">Hitomi Miura</p>
+        <p class="catch">保健室の先生</p>
+        <p class="desc">白衣とメガネの奥に、むっちりした大人の色気。甘やかし上手なお姉さん。</p>
+        <a class="more" href="miura-hitomi/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="kisaragi-sayo">
+      <img src="../img/top/kisaragi-sayo.webp" onerror="this.onerror=null;this.src='../../img/kisaragi-sayo.webp?v=2'" alt="如月 紗夜の立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="kisaragi-sayo/">如月 紗夜</a></h3>
+        <p class="roman">Sayo Kisaragi</p>
+        <p class="catch">旅館の女将</p>
+        <p class="desc">着物の奥に、熟れた色香。夜の旅館で見せる、女将とは違う顔。</p>
+        <a class="more" href="kisaragi-sayo/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="tachibana-maho">
+      <img src="../img/top/tachibana-maho.webp" onerror="this.onerror=null;this.src='../../img/tachibana-maho.webp'" alt="橘 真帆の立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="tachibana-maho/">橘 真帆</a></h3>
+        <p class="roman">Maho Tachibana</p>
+        <p class="catch">りおのお母さん</p>
+        <p class="desc">しっかり者の主婦の、ふとした隙。家の中だけで見せる、ゆるんだ大人の素顔。</p>
+        <a class="more" href="tachibana-maho/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="tachibana-rio">
+      <img src="../img/top/tachibana-rio.webp" onerror="this.onerror=null;this.src='../../img/tachibana-rio.webp'" alt="橘 りおの立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="tachibana-rio/">橘 りお</a></h3>
+        <p class="roman">Rio Tachibana</p>
+        <p class="catch">黒髪ツインテのギャル</p>
+        <p class="desc">好きって気持ちが全部顔に出る、黒髪ツインテのギャル。距離の詰め方に遠慮がない。</p>
+        <a class="more" href="tachibana-rio/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="shiraishi-mirei">
+      <img src="../img/top/shiraishi-mirei.webp" onerror="this.onerror=null;this.src='../../img/shiraishi-mirei.webp'" alt="白石 ミレイの立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="shiraishi-mirei/">白石 ミレイ</a></h3>
+        <p class="roman">Mirei Shiraishi</p>
+        <p class="catch">静かな小悪魔</p>
+        <p class="desc">ジト目と含み笑いで、静かに距離を詰めてくる小悪魔。「別に、嫌とは言ってないけど」。</p>
+        <a class="more" href="shiraishi-mirei/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="narumi-akari">
+      <img src="../img/top/narumi-akari.webp" onerror="this.onerror=null;this.src='../../img/narumi-akari.webp'" alt="鳴海 あかりの立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="narumi-akari/">鳴海 あかり</a></h3>
+        <p class="roman">Akari Narumi</p>
+        <p class="catch">カフェの看板奥さん</p>
+        <p class="desc">エプロン越しにもわかる豊満な体。屈託のない笑顔で、カウンター越しに距離が近い。</p>
+        <a class="more" href="narumi-akari/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="fujisaki-sumire">
+      <img src="../img/top/fujisaki-sumire.webp" onerror="this.onerror=null;this.src='../../img/fujisaki-sumire.webp'" alt="藤咲 すみれの立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="fujisaki-sumire/">藤咲 すみれ</a></h3>
+        <p class="roman">Sumire Fujisaki</p>
+        <p class="catch">花屋のお姉さん</p>
+        <p class="desc">無防備な後ろ姿に、しゃがんだときの胸元。見せるつもりはないのに、つい見えてしまう。</p>
+        <a class="more" href="fujisaki-sumire/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="takase-kasumi">
+      <img src="../img/top/takase-kasumi.webp" onerror="this.onerror=null;this.src='../../img/takase-kasumi.webp'" alt="高瀬 香澄の立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="takase-kasumi/">高瀬 香澄</a></h3>
+        <p class="roman">Kasumi Takase</p>
+        <p class="catch">聞き上手な奥さん</p>
+        <p class="desc">普段は慎ましい奥さんなのに、二人きりでは意外に大胆。落ち着いた余裕と好奇心。</p>
+        <a class="more" href="takase-kasumi/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    <article class="profile" id="furukawa-mioko">
+      <img src="../img/top/furukawa-mioko.webp" onerror="this.onerror=null;this.src='../../img/furukawa-mioko.webp'" alt="古川 ミオコの立ち絵" loading="lazy">
+      <div class="profile-text">
+        <h3 class="name"><a href="furukawa-mioko/">古川 ミオコ</a></h3>
+        <p class="roman">Mioko Furukawa</p>
+        <p class="catch">穏やかな黒髪ロング</p>
+        <p class="desc">細身なのに、柔らかく豊かな胸。静かな微笑みの奥にある、大人の色香。</p>
+        <a class="more" href="furukawa-mioko/">成人向けサンプルを見る</a>
+      </div>
+    </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p><a class="adult-link" href="../">R-18のトップへ</a> ／ <a class="adult-link" href="../../">全年齢のトップへ</a></p><p>&copy; あさりちゃんの部屋</p></div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById("gate-yes").addEventListener("click", function () {
+    if (document.getElementById("gate-remember").checked) {
+      try { localStorage.setItem("ageOkUntil", String(Date.now() + 30 * 864e5)); } catch (e) {}
+    }
+    document.documentElement.classList.remove("gate-locked");
+    window.scrollTo(0, 0);
+  });
+</script>
+</body>
+</html>

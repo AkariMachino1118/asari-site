@@ -7,7 +7,7 @@
 <title>成人向けコンテンツ | あさりちゃんの部屋</title>
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap">
-<link rel="stylesheet" href="../style.css?v=14">
+<link rel="stylesheet" href="../style.css?v=15">
 <script>
   // 前回「はい」を押していれば、描画前にロックを外す（ゲートが一瞬出るのを防ぐ）
   (function () {
@@ -50,9 +50,8 @@
   <main class="wrap">
     <section id="chara">
       <h2 class="feature-title">キャラクター大図鑑 R-18</h2>
-      <p class="feature-lead">各キャラクターの成人向けサンプルを載せています。</p>
-      <a class="pickup-link" href="pickup/"><span class="c-name">ランダムピックアップ</span><span class="c-note">pixivのイラストを1枚ずつ表示。タップで作品ページへ</span></a>
-    <article class="profile">
+      <p class="feature-lead">表示のたびに、ランダムで1人を紹介しています。</p>
+    <article class="profile featured" id="featured-chara">
       <img src="img/top/mashiro-miu.webp" onerror="this.onerror=null;this.src='../img/mashiro-miu.webp'" alt="真城 美羽の立ち絵" loading="lazy">
       <div class="profile-text">
         <h3 class="name"><a href="chara/mashiro-miu/">真城 美羽</a></h3>
@@ -62,75 +61,55 @@
         <a class="more" href="chara/mashiro-miu/">成人向けサンプルを見る</a>
       </div>
     </article>
-    <article class="profile">
-      <img src="img/top/ayase-natsu.webp" onerror="this.onerror=null;this.src='../img/ayase-natsu.webp'" alt="綾瀬 奈津の立ち絵" loading="lazy">
-      <div class="profile-text">
-        <h3 class="name"><a href="chara/ayase-natsu/">綾瀬 奈津</a></h3>
-        <p class="roman">Natsu Ayase</p>
-        <p class="catch">黒髪ボブの大人女子</p>
-        <p class="desc">清楚な黒髪ボブなのに、なぜかいつも風にスカートをさらわれる大人女子。</p>
-        <a class="more" href="chara/ayase-natsu/">成人向けサンプルを見る</a>
-      </div>
-    </article>
-    <article class="profile">
-      <img src="img/top/aizawa-shino.webp" onerror="this.onerror=null;this.src='../img/aizawa-shino.webp'" alt="相沢 志乃の立ち絵" loading="lazy">
-      <div class="profile-text">
-        <h3 class="name"><a href="chara/aizawa-shino/">相沢 志乃</a></h3>
-        <p class="roman">Shino Aizawa</p>
-        <p class="catch">無自覚系の無表情さん</p>
-        <p class="desc">本人はまったく無防備。湯上がりのタオル姿も、透けたシャツも、ぜんぶ無自覚。</p>
-        <a class="more" href="chara/aizawa-shino/">成人向けサンプルを見る</a>
-      </div>
-    </article>
-    <article class="profile">
-      <img src="img/top/mizushima-kei.webp" onerror="this.onerror=null;this.src='../img/mizushima-kei.webp'" alt="水嶋 ケイの立ち絵" loading="lazy">
-      <div class="profile-text">
-        <h3 class="name"><a href="chara/mizushima-kei/">水嶋 ケイ</a></h3>
-        <p class="roman">Kei Mizushima</p>
-        <p class="catch">グラビアアイドル</p>
-        <p class="desc">脱がずに魅せるのがプロの仕事。余裕の笑みとしぐさで、気づけば視線を奪われている。</p>
-        <a class="more" href="chara/mizushima-kei/">成人向けサンプルを見る</a>
-      </div>
-    </article>
-    <article class="profile">
-      <img src="img/top/miura-hitomi.webp" onerror="this.onerror=null;this.src='../img/miura-hitomi.webp'" alt="三浦 ひとみの立ち絵" loading="lazy">
-      <div class="profile-text">
-        <h3 class="name"><a href="chara/miura-hitomi/">三浦 ひとみ</a></h3>
-        <p class="roman">Hitomi Miura</p>
-        <p class="catch">保健室の先生</p>
-        <p class="desc">白衣とメガネの奥に、むっちりした大人の色気。甘やかし上手なお姉さん。</p>
-        <a class="more" href="chara/miura-hitomi/">成人向けサンプルを見る</a>
-      </div>
-    </article>
-    <article class="profile">
-      <img src="img/top/kisaragi-sayo.webp" onerror="this.onerror=null;this.src='../img/kisaragi-sayo.webp'" alt="如月 紗夜の立ち絵" loading="lazy">
-      <div class="profile-text">
-        <h3 class="name"><a href="chara/kisaragi-sayo/">如月 紗夜</a></h3>
-        <p class="roman">Sayo Kisaragi</p>
-        <p class="catch">旅館の女将</p>
-        <p class="desc">着物の奥に、熟れた色香。夜の旅館で見せる、女将とは違う顔。</p>
-        <a class="more" href="chara/kisaragi-sayo/">成人向けサンプルを見る</a>
-      </div>
-    </article>
+    <script>
+      // 表示のたびにランダムで1人を選ぶ
+      (function () {
+        var list = [{"name": "真城 美羽", "roman": "Miu Mashiro", "catch": "金髪ギャル", "desc": "人懐っこさは距離感バグ級の金髪ギャル。気づけばすっかりペースを握られている。", "img": "img/top/mashiro-miu.webp", "fb": "../img/mashiro-miu.webp", "href": "chara/mashiro-miu/"}, {"name": "綾瀬 奈津", "roman": "Natsu Ayase", "catch": "黒髪ボブの大人女子", "desc": "清楚な黒髪ボブなのに、なぜかいつも風にスカートをさらわれる大人女子。", "img": "img/top/ayase-natsu.webp", "fb": "../img/ayase-natsu.webp", "href": "chara/ayase-natsu/"}, {"name": "相沢 志乃", "roman": "Shino Aizawa", "catch": "無自覚系の無表情さん", "desc": "本人はまったく無防備。湯上がりのタオル姿も、透けたシャツも、ぜんぶ無自覚。", "img": "img/top/aizawa-shino.webp", "fb": "../img/aizawa-shino.webp", "href": "chara/aizawa-shino/"}, {"name": "水嶋 ケイ", "roman": "Kei Mizushima", "catch": "グラビアアイドル", "desc": "脱がずに魅せるのがプロの仕事。余裕の笑みとしぐさで、気づけば視線を奪われている。", "img": "img/top/mizushima-kei.webp", "fb": "../img/mizushima-kei.webp", "href": "chara/mizushima-kei/"}, {"name": "三浦 ひとみ", "roman": "Hitomi Miura", "catch": "保健室の先生", "desc": "白衣とメガネの奥に、むっちりした大人の色気。甘やかし上手なお姉さん。", "img": "img/top/miura-hitomi.webp", "fb": "../img/miura-hitomi.webp?v=2", "href": "chara/miura-hitomi/"}, {"name": "如月 紗夜", "roman": "Sayo Kisaragi", "catch": "旅館の女将", "desc": "着物の奥に、熟れた色香。夜の旅館で見せる、女将とは違う顔。", "img": "img/top/kisaragi-sayo.webp", "fb": "../img/kisaragi-sayo.webp?v=2", "href": "chara/kisaragi-sayo/"}, {"name": "橘 真帆", "roman": "Maho Tachibana", "catch": "りおのお母さん", "desc": "しっかり者の主婦の、ふとした隙。家の中だけで見せる、ゆるんだ大人の素顔。", "img": "img/top/tachibana-maho.webp", "fb": "../img/tachibana-maho.webp", "href": "chara/tachibana-maho/"}, {"name": "橘 りお", "roman": "Rio Tachibana", "catch": "黒髪ツインテのギャル", "desc": "好きって気持ちが全部顔に出る、黒髪ツインテのギャル。距離の詰め方に遠慮がない。", "img": "img/top/tachibana-rio.webp", "fb": "../img/tachibana-rio.webp", "href": "chara/tachibana-rio/"}, {"name": "白石 ミレイ", "roman": "Mirei Shiraishi", "catch": "静かな小悪魔", "desc": "ジト目と含み笑いで、静かに距離を詰めてくる小悪魔。「別に、嫌とは言ってないけど」。", "img": "img/top/shiraishi-mirei.webp", "fb": "../img/shiraishi-mirei.webp", "href": "chara/shiraishi-mirei/"}, {"name": "鳴海 あかり", "roman": "Akari Narumi", "catch": "カフェの看板奥さん", "desc": "エプロン越しにもわかる豊満な体。屈託のない笑顔で、カウンター越しに距離が近い。", "img": "img/top/narumi-akari.webp", "fb": "../img/narumi-akari.webp", "href": "chara/narumi-akari/"}, {"name": "藤咲 すみれ", "roman": "Sumire Fujisaki", "catch": "花屋のお姉さん", "desc": "無防備な後ろ姿に、しゃがんだときの胸元。見せるつもりはないのに、つい見えてしまう。", "img": "img/top/fujisaki-sumire.webp", "fb": "../img/fujisaki-sumire.webp", "href": "chara/fujisaki-sumire/"}, {"name": "高瀬 香澄", "roman": "Kasumi Takase", "catch": "聞き上手な奥さん", "desc": "普段は慎ましい奥さんなのに、二人きりでは意外に大胆。落ち着いた余裕と好奇心。", "img": "img/top/takase-kasumi.webp", "fb": "../img/takase-kasumi.webp", "href": "chara/takase-kasumi/"}, {"name": "古川 ミオコ", "roman": "Mioko Furukawa", "catch": "穏やかな黒髪ロング", "desc": "細身なのに、柔らかく豊かな胸。静かな微笑みの奥にある、大人の色香。", "img": "img/top/furukawa-mioko.webp", "fb": "../img/furukawa-mioko.webp", "href": "chara/furukawa-mioko/"}];
+        var c = list[Math.floor(Math.random() * list.length)];
+        var a = document.getElementById("featured-chara"); if (!a) return;
+        var img = a.querySelector("img");
+        img.onerror = c.fb ? function () { img.onerror = null; img.src = c.fb; } : null;
+        img.src = c.img; img.alt = c.name + "の立ち絵";
+        a.querySelectorAll("a").forEach(function (x) { x.href = c.href; });
+        a.querySelector(".name a").textContent = c.name;
+        a.querySelector(".roman").textContent = c.roman;
+        a.querySelector(".catch").textContent = c.catch;
+        a.querySelector(".desc").textContent = c.desc;
+      })();
+    </script>
+    <a class="pickup-link chara-list-link" href="chara/"><span class="c-name">キャラクター一覧を見る</span><span class="c-note">全13人の成人向けサンプル</span></a>
+      <a class="pickup-link" href="pickup/"><span class="c-name">ランダムピックアップ</span><span class="c-note">pixivのイラストを1枚ずつ表示。タップで作品ページへ</span></a>
     </section>
     <section id="x-posts" class="wrap x-posts">
       <h2 class="feature-title">Xの最近のポスト</h2>
-      <div class="x-posts-list">
-        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>夏グラビア-1</p><a href="https://twitter.com/aiASarichan/status/2127023061652344838">2026年11月29日</a></blockquote>
-        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>髪を結ぶ、洗濯物を干す、お風呂を磨く、高い棚に手を伸ばす。</p><a href="https://twitter.com/aiASarichan/status/2126912172395810976">2026年11月29日</a></blockquote>
-        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>キョンシーな真城美羽</p><a href="https://twitter.com/aiASarichan/status/2123245597922926714">2026年11月19日</a></blockquote>
-        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>続きはpixivで！🔞</p><a href="https://twitter.com/aiASarichan/status/2121313922724827359">2026年11月14日</a></blockquote>
-        <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>綾瀬奈津-20</p><a href="https://twitter.com/aiASarichan/status/2120120254236099064">2026年11月10日</a></blockquote>
+      <div class="x-timeline">
+        <a class="twitter-timeline" data-lang="ja" data-dnt="true" data-height="900" data-chrome="noheader nofooter" href="https://twitter.com/aiASarichan">@aiASarichan のポスト</a>
+      </div>
+      <div class="x-posts-list" hidden>
+          <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>夏グラビア-1</p><a href="https://twitter.com/aiASarichan/status/2127023061652344838">2026年11月29日</a></blockquote>
+          <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>髪を結ぶ、洗濯物を干す、お風呂を磨く、高い棚に手を伸ばす。</p><a href="https://twitter.com/aiASarichan/status/2126912172395810976">2026年11月29日</a></blockquote>
+          <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>キョンシーな真城美羽</p><a href="https://twitter.com/aiASarichan/status/2123245597922926714">2026年11月19日</a></blockquote>
+          <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>続きはpixivで！🔞</p><a href="https://twitter.com/aiASarichan/status/2121313922724827359">2026年11月14日</a></blockquote>
+          <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none"><p>綾瀬奈津-20</p><a href="https://twitter.com/aiASarichan/status/2120120254236099064">2026年11月10日</a></blockquote>
       </div>
       <p class="x-posts-more"><a href="https://x.com/aiASarichan" target="_blank" rel="noopener">Xでもっと見る（@aiASarichan）</a></p>
     <script>
-      // ダークモードなら埋め込みも暗い表示にしてから、Xの埋め込みスクリプトを読み込む
+      // ダークモードなら埋め込みも暗い表示に。タイムラインが8秒たっても出なければ、登録済みのポストに切り替える
       (function () {
-        if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
-          document.querySelectorAll(".twitter-tweet").forEach(function (q) { q.setAttribute("data-theme", "dark"); });
+        var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.querySelectorAll(".twitter-timeline, .twitter-tweet").forEach(function (q) { q.setAttribute("data-theme", "dark"); });
         var s = document.createElement("script");
         s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8";
         document.body.appendChild(s);
+        setTimeout(function () {
+          var box = document.querySelector(".x-timeline");
+          var f = box && box.querySelector("iframe");
+          if (f && f.offsetHeight > 200) return;
+          var list = document.querySelector(".x-posts-list");
+          if (!list || !list.children.length) return;
+          box.hidden = true; list.hidden = false;
+          if (window.twttr && twttr.widgets) twttr.widgets.load(list);
+        }, 8000);
       })();
     </script>
     </section>

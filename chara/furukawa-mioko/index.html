@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- このファイルは tools/build.py が自動で作っています。直接編集せず data/characters.json を直してください -->
+<title>古川 ミオコ | あさりちゃんの部屋</title>
+<meta name="description" content="まっすぐな黒髪ロングに、やさしい茶色の瞳。穏やかで、少し大人びた雰囲気の30代前半。">
+<meta property="og:title" content="古川 ミオコ | あさりちゃんの部屋">
+<meta property="og:description" content="まっすぐな黒髪ロングに、やさしい茶色の瞳。穏やかで、少し大人びた雰囲気の30代前半。">
+<meta property="og:image" content="https://aiasar.com/img/furukawa-mioko.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aiasar.com/chara/furukawa-mioko/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap">
+<link rel="stylesheet" href="../../style.css?v=15">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="site-title"><a href="../../">あさりちゃんの部屋</a></p>
+    <nav class="site-nav"><a href="../">キャラクター一覧</a></nav>
+  </div>
+</header>
+
+<main class="wrap chara-page">
+
+  <section class="chara-hero">
+    <img class="chara-main" src="../../img/furukawa-mioko.webp" alt="古川 ミオコの立ち絵">
+    <div class="chara-info">
+      <p class="kana">ふるかわ みおこ</p>
+      <h1 class="name">古川 ミオコ</h1>
+      <p class="roman">Mioko Furukawa</p>
+      <p class="catch">穏やかな黒髪ロング</p>
+      <div class="intro">
+        <p>長い黒髪のストレートに、色白の肌と暗い茶色の瞳。整った顔立ちで、静かにほほえむ姿がよく似合います。</p>
+        <p>落ち着いていて、どこか成熟した空気をまとった人。多くは語らないぶん、そばにいるだけで不思議と心が凪ぎます。</p>
+      </div>
+      <dl class="profile-list">
+        <div><dt>タイプ</dt><dd>大人の女性</dd></div>
+        <div><dt>見た目</dt><dd>黒髪ストレートロング・色白・細身</dd></div>
+        <div><dt>性格</dt><dd>穏やか・落ち着いている</dd></div>
+      </dl>
+      <a class="pixiv-button" href="https://www.pixiv.net/tags/%E5%8F%A4%E5%B7%9D%E3%83%9F%E3%82%AA%E3%82%B3/artworks?s_mode=s_tc" target="_blank" rel="noopener">pixivで「古川ミオコ」のイラストを見る</a>
+    </div>
+  </section>
+
+  <section class="voice-sec">
+    <h2 class="feature-title">サンプルボイス</h2>
+    <p class="gallery-empty">ボイスは準備中です。</p>
+  </section>
+
+  <section class="gallery-sec">
+    <h2 class="feature-title">ギャラリー</h2>
+    <p class="gallery-empty">サンプル画像は準備中です。</p>
+  </section>
+
+  <nav class="chara-pager" aria-label="ほかのキャラクター">
+    <a class="pager-prev" href="../takase-kasumi/"><span>前のキャラクター</span>高瀬 香澄</a>
+  </nav>
+
+</main>
+
+<dialog class="viewer" aria-label="拡大表示">
+  <img alt="">
+  <button type="button" class="viewer-close">閉じる</button>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><a class="adult-link" href="../../r18/">成人向けコンテンツ（18歳以上）</a></p>
+    <p>&copy; あさりちゃんの部屋</p>
+  </div>
+</footer>
+
+<script>
+  // サンプルボイス：ボタンで再生／停止（同時に鳴るのは1つだけ）
+  (function () {
+    var list = document.querySelector(".voice-list");
+    if (!list) return;
+    var audio = new Audio(), current = null;
+    function stop() { audio.pause(); if (current) { current.classList.remove("is-playing"); current.setAttribute("aria-pressed", "false"); } current = null; }
+    audio.addEventListener("ended", stop);
+    function bind(btn) {
+      btn.addEventListener("click", function () {
+        if (current === btn) { stop(); return; }
+        stop(); audio.src = btn.dataset.src; audio.play();
+        current = btn; btn.classList.add("is-playing"); btn.setAttribute("aria-pressed", "true");
+      });
+    }
+    var manifest = list.dataset.manifest;
+    if (!manifest) { list.querySelectorAll(".voice-play").forEach(bind); return; }
+    // 成人向け：サーバーの list.json にある音声だけ表示
+    fetch(manifest, { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .catch(function () { return []; })
+      .then(function (files) {
+        var shown = 0;
+        list.querySelectorAll("li").forEach(function (li) {
+          var btn = li.querySelector(".voice-play");
+          var name = btn.dataset.src.split("/").pop();
+          if (files.indexOf(name) >= 0) { li.hidden = false; bind(btn); shown++; }
+        });
+        if (shown) document.getElementById("voice-empty").hidden = true;
+      });
+  })();
+</script>
+<script>
+  // サンプル画像をタップすると拡大表示（背景タップ・閉じる・Escで閉じる）
+  (function () {
+    var dlg = document.querySelector(".viewer");
+    if (!dlg || !dlg.showModal) return;
+    var img = dlg.querySelector("img");
+    document.querySelectorAll(".g-item").forEach(function (b) {
+      b.addEventListener("click", function () {
+        img.src = b.dataset.src; img.alt = b.querySelector("img").alt;
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener("click", function (ev) { if (ev.target !== img) dlg.close(); });
+  })();
+</script>
+</body>
+</html>
