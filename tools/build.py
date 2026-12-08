@@ -450,7 +450,7 @@ def r18_index(chars) -> str:
 {block}
       <a class="pickup-link" href="pickup/"><span class="c-name">ランダムピックアップ</span><span class="c-note">pixivのイラストを1枚ずつ表示。タップで作品ページへ</span></a>
     </section>
-{x_embed_block(x_posts(), "Xの最近のポスト", indent="    ")}  </main>
+{x_embed_block(x_posts(("top", "r18")), "Xの最近のポスト", indent="    ")}  </main>
 
   <footer class="site-footer">
     <div class="wrap"><p><a class="adult-link" href="../">全年齢のトップへ戻る</a></p><p>&copy; あさりちゃんの部屋</p></div>
@@ -696,53 +696,42 @@ def _x_status_id(p) -> int:
     return int(m.group(1)) if m else 0
 
 
-def x_posts():
+def x_posts(kinds=("top",)):
+    """全年齢トップは top だけ、成人向けページは top と r18。embed_ng（埋め込みに出ない）は除く"""
     if not X_DATA.exists():
         return []
     data = json.loads(X_DATA.read_text(encoding="utf-8"))
-    posts = [p for kind in ("top", "r18") for p in data.get(kind, []) if p.get("url")]
+    posts = [p for kind in kinds for p in data.get(kind, []) if p.get("url") and not p.get("embed_ng")]
     posts.sort(key=_x_status_id, reverse=True)  # ポストIDは投稿順に大きくなる
     return posts[: int(data.get("top_limit", 5))]  # 最新の数件だけ
 
 
 def x_embed_block(posts, heading: str, indent: str = "  ") -> str:
-    """Xのタイムライン埋め込み（ページを開くたびにXが最新のポストを出すので、手で更新しなくてよい）。
-    埋め込みが表示されない環境（Xの不調・ブロッカーなど）では、data/x_posts.json の最新数件を代わりに出す"""
+    """Xの公式埋め込み（blockquote + widgets.js）。中身は data/x_posts.json（tools/update_x_posts.py が毎日更新）"""
+    if not posts:
+        return ""
     quotes = "\n".join(
-        f'{indent}      <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none">'
+        f'{indent}    <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none">'
         f'<p>{e(p.get("text") or "Xでポストを見る")}</p>'
         f'<a href="{e(p["url"].replace("https://x.com/", "https://twitter.com/"))}">{e(p.get("date") or "Xで見る")}</a></blockquote>'
         for p in posts)
-    i = indent
-    return f"""{i}<section id="x-posts" class="wrap x-posts">
-{i}  <h2 class="feature-title">{e(heading)}</h2>
-{i}  <div class="x-timeline">
-{i}    <a class="twitter-timeline" data-lang="ja" data-dnt="true" data-height="900" data-chrome="noheader nofooter" href="https://twitter.com/aiASarichan">@aiASarichan のポスト</a>
-{i}  </div>
-{i}  <div class="x-posts-list" hidden>
+    return f"""{indent}<section id="x-posts" class="wrap x-posts">
+{indent}  <h2 class="feature-title">{e(heading)}</h2>
+{indent}  <div class="x-posts-list">
 {quotes}
-{i}  </div>
-{i}  <p class="x-posts-more"><a href="https://x.com/aiASarichan" target="_blank" rel="noopener">Xでもっと見る（@aiASarichan）</a></p>
-{i}<script>
-{i}  // ダークモードなら埋め込みも暗い表示に。タイムラインが8秒たっても出なければ、登録済みのポストに切り替える
-{i}  (function () {{
-{i}    var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
-{i}    if (dark) document.querySelectorAll(".twitter-timeline, .twitter-tweet").forEach(function (q) {{ q.setAttribute("data-theme", "dark"); }});
-{i}    var s = document.createElement("script");
-{i}    s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8";
-{i}    document.body.appendChild(s);
-{i}    setTimeout(function () {{
-{i}      var box = document.querySelector(".x-timeline");
-{i}      var f = box && box.querySelector("iframe");
-{i}      if (f && f.offsetHeight > 200) return;
-{i}      var list = document.querySelector(".x-posts-list");
-{i}      if (!list || !list.children.length) return;
-{i}      box.hidden = true; list.hidden = false;
-{i}      if (window.twttr && twttr.widgets) twttr.widgets.load(list);
-{i}    }}, 8000);
-{i}  }})();
-{i}</script>
-{i}</section>
+{indent}  </div>
+{indent}  <p class="x-posts-more"><a href="https://x.com/aiASarichan" target="_blank" rel="noopener">Xでもっと見る（@aiASarichan）</a></p>
+{indent}<script>
+{indent}  // ダークモードなら埋め込みも暗い表示にしてから、Xの埋め込みスクリプトを読み込む
+{indent}  (function () {{
+{indent}    if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
+{indent}      document.querySelectorAll(".twitter-tweet").forEach(function (q) {{ q.setAttribute("data-theme", "dark"); }});
+{indent}    var s = document.createElement("script");
+{indent}    s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8";
+{indent}    document.body.appendChild(s);
+{indent}  }})();
+{indent}</script>
+{indent}</section>
 """
 
 

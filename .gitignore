@@ -1,3 +1,6 @@
 # 成人向けの画像はリポジトリに入れない（サーバーに直接 tools/upload_r18.py で送る）
 r18/img/
 r18/audio/
+
+# Python のキャッシュ
+__pycache__/
